@@ -1,15 +1,13 @@
 # Development and release governance
 
-**Active workflow (owner decision, 2026-11-05):** `main` and `develop` are the two permanent branches. `main` is the integration branch for V2.x; `develop` is for future V3 research and development. All changes require reviewable pull requests. GitHub ruleset enforcement has **not** been independently verified.
+**Active workflow (owner decision, 2026-11-28):** GitHub Flow with `main` as the sole permanent integration branch for all versions. Historical engine research is preserved at `archive/v3-engine-research`; it is not an active branch. GitHub ruleset enforcement remains unverified.
 
 ## Branch and PR workflow
 
-1. For V2.x changes, create a short-lived `feature/*`, `fix/*`, `docs/*`, `test/*` or `chore/*` branch from current `main`, and open a PR targeting **`main`**.
-2. For V3 research and development, create a short-lived `feature/v3-*`, `research/v3-*`, `fix/v3-*` or similar branch from current `develop`, and open a PR targeting **`develop`**. Do not open V3 feature PRs targeting `main`.
-3. When a PR is merged into `main`, the sync workflow **proposes** a PR from `main` to `develop` (or updates the existing one). It must **never auto-merge** or force-push. The owner reviews and approves synchronization; resolve conflicts explicitly. If GitHub Actions cannot create PRs due to repository settings, the workflow reports the limitation and a manual PR is required.
-4. Do **not** automatically synchronize `develop` into `main`. V3 promotion to `main` requires separate explicit authorization and a reviewed release plan.
-5. Review CI, security/privacy implications, compatibility, tests and approval gates before merging. Never claim a check passed without observed evidence. Merge only after explicit owner approval. Delete short-lived branches after verified merge; preserve both permanent branches.
-6. Releases require exact reviewed commits, all release gates and separate explicit authorization for tags and GitHub releases. No production or provider spending is authorized by a code merge.
+1. Create short-lived feature, fix, docs, test, chore or research branches from current main and target main.
+2. Review complete diffs, CI, security, compatibility and approval gates. Merge only after explicit owner approval.
+3. Delete temporary branches after verified merge. No automatic branch synchronization.
+4. Releases require exact reviewed commits, release gates and separate explicit owner authorization. No production or spending authorization follows from a merge.
 
 ## Pre-PR planning and change review
 
@@ -28,14 +26,14 @@ Correct unexpected files, branch ancestry or accidental removals before creating
 
 ## Important release-state distinction
 
- `main` is the **integration/default branch** for V2.x. Consult [ROADMAP.md](ROADMAP.md) for current milestone and acceptance status and [published releases](https://github.com/universal-ai-film/universal-ai-film-director/releases) for stable tags. The V2.3 limited release deferred independent acceptance by at least five unfamiliar users (NOT_RUN, not PASS); earlier V2.2 evidence limitations remain recorded. Do not rewrite `main` history or move published tags for documentation changes. V3 research remains on `develop` and must not be promoted into V2.x by synchronization.
+ `main` is the **integration/default branch** for all versions. Consult [ROADMAP.md](ROADMAP.md) for current milestone and acceptance status and [published releases](https://github.com/universal-ai-film/universal-ai-film-director/releases) for stable tags. The V2.3 limited release deferred independent acceptance by at least five unfamiliar users (NOT_RUN, not PASS); earlier V2.2 evidence limitations remain recorded. Do not rewrite `main` history or move published tags for documentation changes. Historical engine research must not be merged into main wholesale.
 
 ## Branch safety and repository settings
 
-- Keep `main` as the default branch. Prefer PR-based changes, no force-pushes, and deletion protection for both `main` and `develop`.
+- Keep `main` as the default branch. Prefer PR-based changes, no force-pushes, and deletion protection for `main`.
 - Verify the actual GitHub rulesets/branch protections and required checks before claiming enforcement; plan limitations may apply.
-- GitHub's **Automatically delete head branches** setting is optional. Do not delete either permanent branch; this document does not enable the setting.
-- Historical branch cleanup on 2026-11-04 left `main`; the owner created `develop` on 2026-11-05 for V3. Create temporary branches for PRs and delete them after verified merge.
+- GitHub's **Automatically delete head branches** setting is optional. Do not delete main; this document does not enable the setting.
+- Historical branch cleanup on 2026-11-04 left `main`; the owner created develop on 2026-11-05 for V3; its history is archived before retirement. Create temporary branches for PRs and delete them after verified merge.
 - Deleted historical branch refs must not be recreated as active plans. Merged PRs and existing tags remain separate historical references; do not assume unique unmerged commits were preserved.
 
 ## Evidence and approvals
