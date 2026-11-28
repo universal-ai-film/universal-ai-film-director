@@ -22,13 +22,13 @@ This is the **authoritative release table** for Director. Historical releases ar
 | **V2.8** | Proposed; date TBD | Skill quality, portability and integration contracts | Independent | **PROPOSED** | Seven-skill regression and contract tests |
 | **V2.9** | After V2.8; date TBD | Reusable versioned skill packaging and compatibility | Optional Agent consumer | **PROPOSED** | Package isolation and pinned consumer fixtures |
 | **V3.0** | After V2.9; date TBD | Next-generation portable filmmaking skills, mode-aware Project Bible and supporting runtime | E2/E3/E4 contracts | **PROPOSED — revised scope** | Compatibility, approval safety and portable contract evidence |
-| **V3.1** | After V3.0; date TBD | **Live-action pre-production:** shooting scripts, casting/location requirements, shot lists, equipment, schedules and call sheets | Mode-aware schemas; Studio remains optional | **PROPOSED — feasibility-gated** | Human-reviewed real pre-production scenario, consent/rights constraints |
-| **V3.2** | After V3.1; date TBD | **Live-action on-set assistance:** offline take logs, coverage, camera setups, continuity and daily records | Optional future Studio production views | **PROPOSED — feasibility-gated** | Human-confirmed offline workflows, safety boundaries, recovery |
-| **V3.3** | After V3.2; date TBD | **Live-action post-production:** footage organization, edit/sound/caption guidance and export QA | **E5** future Studio timeline and assembly, not a mandatory dependency | **PROPOSED — feasibility-gated** | Rights-cleared footage and real output inspection; no unsupported automated analysis |
-| **V3.4** | After V3.3; date TBD | **Complete live-action acceptance:** independently tested idea-to-delivery assistance and AI-mode regression | **E6** foundations for hybrid mode | **PROPOSED — feasibility-gated** | Independent real workflow, permissions, safety, continuity and media QA |
-| **V4 — research candidate** | Long term; no approved date | Hybrid AI/live-action projects, advanced multimodal continuity, production-aware repair, community extensions | **E6** Studio mode-aware integration; Studio 2.x/3.x are independently planned | **RESEARCH ONLY** | Demonstrated creator demand, feasibility, accessible UX, rights/security and separate owner approval |
+| **V3.1** | After V3.0; date TBD | Portable live-action pre-production skills and templates | Independent; optional contract consumers | **PROPOSED — feasibility-gated** | Human-reviewed planning, consent and rights constraints |
+| **V3.2** | After V3.1; date TBD | Portable on-set documentation, coverage and continuity guidance | Independent | **PROPOSED — feasibility-gated** | Offline document fixtures and crew review |
+| **V3.3** | After V3.2; date TBD | Portable post-production guidance, asset manifests and QA reports | Optional E5 handoff contracts | **PROPOSED — feasibility-gated** | Rights-cleared evidence and human review |
+| **V3.4** | After V3.3; date TBD | Independent portable live-action skills acceptance and AI-mode regression | Independent | **PROPOSED — feasibility-gated** | Human-operated planning and handoff evidence |
+| **V4 — research candidate** | Long term; no approved date | Hybrid filmmaking knowledge, continuity guidance, repair proposals and skill extensions | Optional E6 contracts; no Studio or Agent dependency | **RESEARCH ONLY** | Creator demand, skill feasibility, rights and separate owner approval |
 
-**Interpretation:** V2.7 is a testing release, not a feature backlog. Director V3's existing live-action direction is preserved; Studio is optional at every Director stage. No release is blocked solely because the other product has not reached the same version. The Last Light Production GO remains **HOLD**. The historical 500,000-star ambition for November 2028 is an extreme aspiration, never a forecast or release gate.
+**Interpretation:** V2.7 is a testing release, not a feature backlog. Director V3 and V4 are portable skills research only; Agent and Studio are optional at every Director stage. No release is blocked solely because the other product has not reached the same version. The Last Light Production GO remains **HOLD**. The historical 500,000-star ambition for November 2028 is an extreme aspiration, never a forecast or release gate.
 
 ## Current delivery priorities — after V2.7 release
 
@@ -37,8 +37,8 @@ This is the **authoritative release table** for Director. Historical releases ar
 | **1** | **V2.8/V2.9 and V3 skills research** | Skill quality, portable packaging, provenance and mode-aware contracts | Explicit implementation GO after research; no paid execution |
 | **2** | **Studio S0 and E1** | Review Studio architecture and pin V2.6 read-only schema fixtures for its S2 consumer | Studio owner approval and contract negative tests before integration claim |
 | **3** | **Deferred acceptance and V2.x maintenance** | Independent creators, fresh cross-host runs, actual media QA and V2.7 observations as feasible | Preserve evidence boundaries; separate approval for changes or production |
-| **4** | **V3.1–V3.4** | Live-action pre-production, on-set, post-production and independent full-workflow acceptance | Separate human/rights/safety and real-world evidence |
-| **5** | **V4 research** | Hybrid AI/live-action and cross-product intelligence | Evidence of creator demand and practical low-cost feasibility |
+| **4** | **V3.1–V3.4** | Portable live-action planning, documentation, guidance and independent skills acceptance | Separate human/rights/safety and real-world evidence |
+| **5** | **V4 research** | Hybrid filmmaking knowledge and portable skill extensions | Evidence of creator demand and practical low-cost feasibility |
 
 **Delivery rule:** Director, Agent and Studio have independent release trains. A Studio read-only viewer may progress with explicitly accepted unrelated V2.7 gaps, but no Studio compatibility claim without E1. Focus on a complete usable vertical slice, not speculative provider count or calendar dates.
 
@@ -72,7 +72,7 @@ Owner approved publication with documented limitations, including the exact-cand
 
 Verified development baseline `bec62ca36a992564fc1c4d45a9c6aaccd20ad809`: [Validate skill](https://github.com/universal-ai-film/universal-ai-film-director/actions/runs/45013645011) job logs report Linux 448/448 passed, Windows CRLF 447 passed / 1 skipped / 0 failed (448 tests each). Both jobs passed protected files, structure, seven runtime identity checks, schema copies and isolated packaging; Linux also passed schema-instance validation, deterministic fixtures and marketplace ZIP build/integrity/upload. [Secret scan](https://github.com/universal-ai-film/universal-ai-film-director/actions/runs/45013644953) and [private pre-production](https://github.com/universal-ai-film/universal-ai-film-director/actions/runs/45013644952) succeeded. These are observed PR-triggered runs, not independently confirmed post-merge push runs. Final candidate CI and the file-identical PR CodeQL subsequently passed; exact-candidate installation smoke remains unperformed under the owner-approved exception.
 
-Owner-operated **A Little Hope** (30 seconds, four shots, five audio cues): approved planning handoffs, saved Project Bible and Production Packet, scoped SH-02 dialogue revision with prior approval preserved, stale V1 approval not applied to active V2, checkpoint 7 recovery and local audio impact preview preserving synthetic locked SH-01. Rights/provenance and performer consent explicitly unverified; no rendered media or actual locked media inspection. Budget EUR 0; production remains HOLD. Observations accepted for Phase 4: OBS-01 synthetic lock reporting consistency, OBS-02 checkpoint numbering after metadata edits, OBS-03 incidental formatting changes during preview; recommended for V3 state-management follow-up, not claimed fixed.
+Owner-operated **A Little Hope** (30 seconds, four shots, five audio cues): approved planning handoffs, saved Project Bible and Production Packet, scoped SH-02 dialogue revision with prior approval preserved, stale V1 approval not applied to active V2, checkpoint 7 recovery and local audio impact preview preserving synthetic locked SH-01. Rights/provenance and performer consent explicitly unverified; no rendered media or actual locked media inspection. Budget EUR 0; production remains HOLD. Observations accepted for Phase 4: OBS-01 synthetic lock reporting consistency, OBS-02 checkpoint numbering after metadata edits, OBS-03 incidental formatting changes during preview; recommended for portable checkpoint and reporting follow-up, not claimed fixed.
 
 | Track | Result and boundary |
 | --- | --- |
@@ -367,7 +367,7 @@ Historical phase mapping: architecture and planning tests → V2.0 baseline; fiv
 
 ## Two-year product roadmap — November 2026 to November 2028
 
-**Product mission:** make Universal AI Film Director a creator-controlled, agent-agnostic, provider-neutral filmmaking system that helps people move from an idea to a consistent finished film, including low-budget and manual production. **All seven product capabilities below are committed roadmap objectives**, subject to engineering feasibility, user evidence, legal rights and explicit owner-approved PRs. The exact release boundaries and implementation designs may change; this roadmap does not authorize provider spending, deployment, account connections or film publication.
+**Product mission:** make Universal AI Film Director a creator-controlled, agent-agnostic, provider-neutral filmmaking system that helps people move from an idea to a consistent finished film, including low-budget and manual production. **The capabilities below describe skills objectives and explicitly separated ecosystem responsibilities**, subject to engineering feasibility, user evidence, legal rights and explicit owner-approved PRs. The exact release boundaries and implementation designs may change; this roadmap does not authorize provider spending, deployment, account connections or film publication.
 
 **North-star outcome:** independent creators repeatedly finish and improve films using the system. **Aspirational visibility target: 500,000 GitHub stars by November 2028.** This is an extreme stretch target, not a forecast or release acceptance criterion. Never substitute stars for active use, film completion or retention.
 
@@ -381,7 +381,7 @@ The **Release direction** table above is the single authoritative version/date/f
 2. **Smart Film Repair:** identify the smallest affected asset/dependency set, propose targeted audio/video/transition repairs, preserve approved unaffected assets and verify before/after outputs.
 3. **Intelligent Budget Director:** per-shot cost estimates, source/date/currency/uncertainty, user-configurable ceilings, manual/free alternatives and explicit authorization for every external job.
 4. **Templates and Community Gallery:** runnable example workflows for shorts, ads, education and trailers; reproducible outputs, contributor instructions and clear media permissions.
-5. **Visual Film Studio:** optional accessible, local-first screenplay/storyboard/asset/approval viewer, later editable project workspace; no forced account, cloud hosting or replacement of CLI/skills.
+5. **Portable workspace contracts:** Director publishes versioned screenplay/storyboard/asset/approval formats. Studio independently owns viewer and editing UX; neither is required by Director.
 6. **Provider-neutral production contracts:** Director owns portable planning and handoff formats; autonomous adapter execution is an Agent objective, not a Director implementation commitment.
 7. **Portable Project Bible:** versioned recoverable project snapshots, approval provenance and host-independent handoffs; durable autonomous execution state belongs to Agent. Never silently approve or override locked work.
 
@@ -391,8 +391,8 @@ The **Release direction** table above is the single authoritative version/date/f
 | --- | --- | --- |
 | **First 90 days** | Improve one-minute quickstart, release one short reproducible demo, recruit 5–10 outside testers, publish clear compatibility evidence | Install-to-first-plan conversion, task completion, failures, user interviews |
 | **Months 4–9** | Publish 3–5 permission-cleared example films/workflows; demonstrate continuity and repair before/after; invite creators and agent-host maintainers to test | Independent completed projects, weekly active creators, return usage, issues and contributions |
-| **Months 10–18** | Launch accessible local-first viewer and template gallery; collaborate with small filmmaking communities; publish honest comparison benchmarks | Activation, retention, completed films, external contributors, documentation-to-use conversion |
-| **Months 19–24** | Share end-to-end studio demos, integrations and real user case studies; organize community contributions and release showcases | Monthly active creators, repeat projects, successful production/export, contributor retention, organic referrals |
+| **Months 10–18** | Publish portable templates and gallery submission metadata; coordinate optional Studio demonstrations; collaborate with small filmmaking communities; publish honest comparison benchmarks | Activation, retention, completed films, external contributors, documentation-to-use conversion |
+| **Months 19–24** | Share independent skill demonstrations, optional integrations and real user case studies; organize community contributions and release showcases | Monthly active creators, repeat projects, successful production/export, contributor retention, organic referrals |
 
 **Measurement discipline:** GitHub stars/forks are public awareness indicators only. Do not equate clone/download counts with unique users. Collect privacy-respecting opt-in telemetry or voluntary anonymous feedback only; publish metric definitions and evidence. Review adoption quarterly and adjust distribution tactics without inventing growth.
 
@@ -405,7 +405,6 @@ The **Release direction** table above is the single authoritative version/date/f
 - Validate accessibility, privacy, security, media rights, project migration, deterministic regressions and honest provider limitations before each major release.
 - The 500,000-star ambition is **not** a basis for claiming guaranteed adoption, cutting safety checks or promising an autonomous film-generation capability that does not exist.
 
-### V2.4 Phase 4C — manual/local repair handoff (implementation PR)
 ### V2.4 Phase 4C — manual/local repair handoff (implementation PR)
 
 **Status: PROPOSED / NOT_MERGED.** The QA runtime can prepare a provider-neutral, copy-only repair contract for an explicitly authorized proposed shot revision. It names immutable assets, output, rollback and acceptance checks; a separate helper records reviewer-reported outcomes. No provider jobs, media editing, actual checksum verification, image inspection, automatic acceptance or production permission are implemented. Independent repaired-media validation remains an explicit gate. The Last Light Production GO stays HOLD.
