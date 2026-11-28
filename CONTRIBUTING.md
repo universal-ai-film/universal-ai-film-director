@@ -1,7 +1,7 @@
 # Contributing
 
 This is a **single-current-version, provider-neutral** Agent Skills repository.
-Create focused branches and PRs; do not commit directly to `main`. A change
+Create focused branches from main and target main for all versions; do not commit directly to `main`. A change
 to current skill behavior should update its `SKILL.md`, relevant
 `references/guide.md`, tests and [Unreleased changelog](CHANGELOG.md).
 Review deletions, changed gates and provider permissions carefully.
