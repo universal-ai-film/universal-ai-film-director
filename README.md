@@ -9,7 +9,7 @@ Turn your film idea into a cinematic production plan with an AI Director and six
 **Open source · AI Agent Skills · No paid tools required for planning**
 
 [![Stable release](https://img.shields.io/badge/stable-v2.7.0-blue)](https://github.com/universal-ai-film/universal-ai-film-director/releases/tag/v2.7.0)
-[![Next milestone](https://img.shields.io/badge/next-v3.0-orange)](docs/ROADMAP.md)
+[![Next milestone](https://img.shields.io/badge/next-v2.8-orange)](docs/ROADMAP.md)
 [![Validate skills](https://github.com/universal-ai-film/universal-ai-film-director/actions/workflows/validate.yml/badge.svg)](https://github.com/universal-ai-film/universal-ai-film-director/actions/workflows/validate.yml)
 [![Install smoke](https://github.com/universal-ai-film/universal-ai-film-director/actions/workflows/skills-install-smoke.yml/badge.svg)](https://github.com/universal-ai-film/universal-ai-film-director/actions/workflows/skills-install-smoke.yml)
 [![MIT](https://img.shields.io/badge/code%20license-MIT-green)](LICENSE)
@@ -122,6 +122,8 @@ flowchart TD
 
 ## 🧩 Skills architecture
 
+Director remains public and independently usable. Future standalone autonomous orchestration belongs to the separate Universal AI Film Agent project; Studio is an optional visual workspace. No Agent service is required.
+
 **You remain the final creative authority.** The Director coordinates the six specialist disciplines, checks their proposals against approved work, and presents decisions for your review. Specialists do not independently approve or override locked shots.
 
 - **One-agent mode:** install the Director and work through the whole process in one compatible agent. Native multi-agent delegation is not required.
@@ -203,10 +205,11 @@ The owner has accepted focused text-only checkpoint recovery, scoped revision, c
 | [v2.5.0](https://github.com/universal-ai-film/universal-ai-film-director/releases/tag/v2.5.0) | Previous stable; released 2026-11-15 | Intelligent Budget Director, mock production jobs, metadata/export QA, recovery bundles and deterministic five-shot acceptance; independent agent-host and actual media inspection NOT_VERIFIED |
 | [v2.6.0](https://github.com/universal-ai-film/universal-ai-film-director/releases/tag/v2.6.0) | Previous stable; released 2026-11-15 | Maintained planning templates, portable versioned contracts, community showcase metadata and expanded deterministic tests; independent onboarding NOT_RUN, Studio integration and real-media quality NOT_VERIFIED |
 | [v2.7.0](https://github.com/universal-ai-film/universal-ai-film-director/releases/tag/v2.7.0) | **Latest stable; released 2026-11-22** | Reliability, cross-platform regression and owner-operated planning acceptance; independent and real-media gaps disclosed |
-| **V3.0–V3.4 (proposed)** | Feasibility-gated research on `develop` | Shared production engine, then live-action pre-production (V3.1), on-set assistance (V3.2), post-production (V3.3) and independent full-workflow validation (V3.4) |
+| **V2.8–V2.9 (proposed)** | Skills quality and packaging | Portability, reusable contracts and versioned skill packages |
+| **V3.0–V3.4 (proposed)** | Portable skills and live-action | Next-generation skills, pre-production, on-set, post-production and full-workflow validation |
 | **V4 (future candidate)** | Not scheduled | Unified AI/live-action Visual Film Studio; hybrid production remains a separate research idea |
 
-**Two-mode direction (proposal, not current capability):** AI Filmmaking remains the existing workflow. Future Live-Action Filmmaking assistance would support real crews, actors, cameras and locations while sharing the Director, six specialist skills, Project Bible, approvals, budget and continuity contracts. Physical set safety, consent, permissions and final decisions remain human responsibilities. V2.7 is released with scoped acceptance and explicitly accepted limitations; V3.0 is the next proposed research milestone; V3.1–V3.4 require separate implementation and validation approvals.
+**Two-mode direction (proposal, not current capability):** AI Filmmaking remains the existing workflow. Future Live-Action Filmmaking assistance would support real crews, actors, cameras and locations while sharing the Director, six specialist skills, Project Bible, approvals, budget and continuity contracts. Physical set safety, consent, permissions and final decisions remain human responsibilities. V2.7 is released with scoped acceptance and explicitly accepted limitations; V2.8 is the next proposed milestone; V3.1–V3.4 require separate implementation and validation approvals.
 
 The [canonical roadmap](docs/ROADMAP.md) defines proposed milestones and acceptance gates; it does not authorize release or provider spending. **Production GO remains HOLD.** Published releases remain identifiable by their tags; `main` is the V2.x integration branch, not a guarantee that every commit is a tagged release. See [CHANGELOG](CHANGELOG.md).
 
@@ -214,7 +217,7 @@ The [canonical roadmap](docs/ROADMAP.md) defines proposed milestones and accepta
 
 Contributions, issue reports and reproducible host-testing results are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md) and the [development guidelines](docs/DEVELOPMENT.md).
 
-V2.x work is proposed by PR to `main`; V3 research is proposed to `develop`. A `main` → `develop` synchronization PR requires review and **does not auto-merge**. Keep changes focused, preserve approvals and evidence, and run applicable checks. The repository's documentation favors a small number of canonical guides over duplicate reports.
+All versions use short-lived branches and reviewed PRs to `main`. Keep changes focused, preserve approvals and evidence, and run applicable checks. The repository's documentation favors a small number of canonical guides over duplicate reports.
 
 ## ❓ FAQ
 
