@@ -217,7 +217,7 @@ The [canonical roadmap](docs/ROADMAP.md) defines proposed milestones and accepta
 
 Contributions, issue reports and reproducible host-testing results are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md) and the [development guidelines](docs/DEVELOPMENT.md).
 
-All versions use short-lived branches and reviewed PRs to `main`. Keep changes focused, preserve approvals and evidence, and run applicable checks. The repository's documentation favors a small number of canonical guides over duplicate reports.
+All versions use short-lived branches and reviewed PRs to `main`. The workflow **does not auto-merge**; explicit owner approval is required before merging. Keep changes focused, preserve approvals and evidence, and run applicable checks. The repository's documentation favors a small number of canonical guides over duplicate reports.
 
 ## ❓ FAQ
 
