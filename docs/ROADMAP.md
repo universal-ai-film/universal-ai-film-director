@@ -106,12 +106,12 @@ Software release GO authorized and publication owner-confirmed with remaining li
 | Version | Core outcome | Implementation priorities | Independent acceptance |
 | --- | --- | --- | --- |
 | **V3.0** | Next-generation portable filmmaking skills | Mode-aware contracts, reusable packaging, supporting runtime and safe manual/local planning | Seven-skill regression and compatibility evidence |
-| **V3.1** | Live-action pre-production | Shooting script, casting/location requirements, shot lists, equipment, scheduling and call sheets | Human-reviewed real pre-production case |
-| **V3.2** | Live-action on-set assistance | Offline take logs, coverage, camera/continuity notes, daily records and crew-confirmed corrections | Realistic offline tests, safe human confirmation and on-set constraints |
-| **V3.3** | Live-action post-production assistance | Footage/asset organization, editing and sound guidance, captions, export and QA | Rights-cleared footage tests, no unverified automated analysis |
-| **V3.4** | Full live-action workflow validation | Idea-to-delivery case study and regression of AI mode | Independent real production evidence, safety/rights/media quality review |
+| **V3.1** | Portable live-action pre-production skills | Human-reviewed shooting script, casting/location requirements, shot lists, equipment, scheduling and call-sheet templates | Real pre-production planning case; no autonomous scheduling or booking |
+| **V3.2** | Portable on-set documentation skills | Take-log templates, coverage checklists, camera/continuity notes and crew-confirmed correction proposals | Offline document fixtures and crew review; no autonomous set operations or persistent execution engine |
+| **V3.3** | Portable post-production guidance skills | Asset manifest templates, editing and sound plans, caption guidance, export checklists and QA reports | Rights-cleared evidence and human review; execution belongs to optional external tools or Agent |
+| **V3.4** | Independent portable live-action skills acceptance | Human-operated planning and handoff case study, regression of AI mode and seven-skill compatibility | Independent creator/crew evidence; distinguish planning from actual media production |
 
-**V4 (future research):** advanced cross-modal continuity, production-aware localized repair, AI/live-action hybrid assets, Studio mode-aware experiences and community extensions. These are hypotheses, not approved features or a guaranteed V4 release.
+**V4 (future research):** portable hybrid AI/live-action filmmaking knowledge, cross-modal continuity guidance, scoped repair proposals, reusable asset metadata and community skill extensions. Autonomous orchestration and execution belong to Agent; visual workspace experiences belong to Studio. These are skills-focused hypotheses, not approved features or a guaranteed V4 release.
 
 
 ### V3 scope and historical research
@@ -131,7 +131,7 @@ The [Studio roadmap](https://github.com/universal-ai-film/universal-ai-film-stud
 | **E1 — Read-only contracts** | Publish immutable versioned Project Bible, snapshots, handoffs and positive/negative fixtures | S2 validates and renders pinned V2.6 contracts | Unsupported versions rejected; approvals and locks preserved |
 | **E2 — Portable film package** | Research identity, revisions, checkpoints, asset manifests, provenance and optional media references | S3 import/export, backup and recovery | Defined supported-field round trip, corruption/migration tests; no secret bundling |
 | **E3 — Human-approved revisions** | Scoped diff/revision proposals, lock and stale-state validation, safe rollback | S5 review/accept/reject UX | Real round trip, rejection and recovery tests; no inferred permission |
-| **E4 — Controlled production** | Provider-neutral job and permission contracts, manual/local/mock first | Post-S6 production queue and budget UX | Explicit authorization, zero unauthorized execution/spend |
+| **E4 — Controlled production handoff** | Portable job proposal and permission metadata contracts; no autonomous execution engine | Optional Agent owns execution and enforcement; Studio owns review UX | Contract fixtures reject invalid handoffs; execution safety validated separately by Agent |
 | **E5 — Assembly and QA** | Evidence-aware sound/video/export QA and repair impact | Post-S6 timeline and local rendering | Rights-cleared playable files, independent quality inspection |
 | **E6 — Hybrid workflows** | Mode-aware AI/live-action contracts and safety/consent rules | Future mode-aware creator workspace | Separate independent workflow validation before hybrid claims |
 
