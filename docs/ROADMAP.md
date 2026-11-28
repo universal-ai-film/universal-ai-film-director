@@ -87,6 +87,18 @@ Owner-operated **A Little Hope** (30 seconds, four shots, five audio cues): appr
 
 Software release GO authorized and publication owner-confirmed with remaining limitations accepted. No live Studio integration, universal host compatibility, actual media quality or marketplace acceptance is established. The Last Light Production GO remains HOLD.
 
+## V2.8 — Skill quality, portability and integration contracts
+
+**Proposed; next milestone.** Audit all seven skills and existing runtime helpers against V2.7 evidence. Prioritize concise instructions, approval-safe revisions, onboarding, independent host compatibility and the deferred acceptance gaps. Publish compatible versioned Project Bible and handoff fixtures for optional Agent and Studio consumers. No standalone agent engine or mandatory service.
+
+**Exit:** exact-candidate regression, packaging, schema and security checks; fresh host and independent-user evidence reported with explicit gaps; no breaking changes without reviewed migration.
+
+## V2.9 — Reusable skill packaging
+
+**Proposed.** Define immutable skill package identity, versioned manifests, reference resolution and compatibility policy. Test isolated installation and pinned consumer fixtures without requiring Agent or Studio to be available. Preserve the existing public Skills CLI path and all seven entrypoints.
+
+**Exit:** reproducible package validation, version mismatch rejection, compatibility tests and documented consumer integration boundaries.
+
 ## V3.0–V3.4 — Portable filmmaking skills and live-action filmmaking
 
 **Revised owner-approved product boundary; milestones remain feasibility-gated, not implementation GO.** Keep the same Director plus six specialists and evolve contracts rather than create a duplicate live-action skill tree. Human crews retain responsibility for on-set safety, permits, consent and final creative decisions.
