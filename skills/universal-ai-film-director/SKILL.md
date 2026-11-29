@@ -41,7 +41,7 @@ For a usable non-sensitive brief, make progress in the first reply: recover the 
 
 ## State and handoff
 
-Keep the Project Bible readable even without JSON or persistent storage. For each proposed handoff record `request_id`, `project_id`, `origin`, `input_revision`, `status=PROPOSED`, `proposed_artifact`, `provenance` and any required user authorization. Reject stale replies or duplicates; never rewrite previously approved work silently.
+Keep the Project Bible readable even without JSON or persistent storage. For each proposed handoff record all required fields of the [handoff schema](assets/handoff.schema.json): `contract_version=2.0`, `request_id`, `project_id`, `origin`, compatible `stage`, positive integer `input_revision`, `status=PROPOSED`, `proposed_artifact` (id, revision, kind), `provenance` (AGENT_DRAFT, evidence_ref or null) and `required_authorization` (array). Validate the origin/stage pair; missing identifiers or revisions block formal handoff, not informal advice. Reject stale replies or duplicates; never rewrite previously approved work silently.
 
 Use [director procedures](references/guide.md) for checkpoint, continuity and defects. At production packet, final review and delivery, explicitly report rights and the final authorization summary per [project state](references/project-state.md), including planning-only.
 
