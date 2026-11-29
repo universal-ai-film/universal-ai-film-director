@@ -19,7 +19,7 @@ This is the **authoritative release table** for Director. Historical releases ar
 | [V2.5.0](https://github.com/universal-ai-film/universal-ai-film-director/releases/tag/v2.5.0) | 2026-11-15 | Intelligent Budget Director, manual/local/mock production, media QA and recovery | Future E4/E5 foundations | **RELEASED — limited** | CI evidence; real-media/independent host acceptance pending |
 | [V2.6.0](https://github.com/universal-ai-film/universal-ai-film-director/releases/tag/v2.6.0) | 2026-11-15 | Planning templates, community readiness, portable Studio-facing contracts | **E1 foundation** for Studio S2 | **RELEASED** | Contract/schema/installation checks; Studio integration not yet verified |
 | [V2.7.0](https://github.com/universal-ai-film/universal-ai-film-director/releases/tag/v2.7.0) | 2026-11-22 | **Comprehensive validation of everything released in V2.0–V2.6:** seven-skill workflow, portability, approvals, budget, continuity, repair, checkpoints, QA and final delivery | **E1 compatibility evidence** alongside Studio S0/S2; no dependency on Studio app completion | **RELEASED — scoped acceptance** | T1–T8 matrix recorded; owner-operated planning and CI passed; independent and real-media gaps disclosed |
-| **V2.8** | Proposed; date TBD | Skill quality, portability and integration contracts | Independent | **PROPOSED** | Seven-skill regression and contract tests |
+| **V2.8** | Proposed; date TBD | Skill quality, portability and Contracts V1.0.0 adoption | Pinned verified Contracts ZIP | **PROPOSED** | Seven-skill regression and contract tests |
 | **V2.9** | After V2.8; date TBD | Reusable versioned skill packaging and compatibility | Optional Agent consumer | **PROPOSED** | Package isolation and pinned consumer fixtures |
 | **V3.0** | After V2.9; date TBD | Next-generation portable filmmaking skills, mode-aware Project Bible and supporting runtime | E2/E3/E4 contracts | **PROPOSED — revised scope** | Compatibility, approval safety and portable contract evidence |
 | **V3.1** | After V3.0; date TBD | Portable live-action pre-production skills and templates | Independent; optional contract consumers | **PROPOSED — feasibility-gated** | Human-reviewed planning, consent and rights constraints |
@@ -89,6 +89,8 @@ Software release GO authorized and publication owner-confirmed with remaining li
 
 ## V2.8 — Skill quality, portability and integration contracts
 
+**V2.8.0 adoption gate:** migrate shared Project Bible, handoff and snapshot schema ownership to [Universal AI Film Contracts](https://github.com/universal-ai-film/universal-ai-film-contracts). Pin the accepted V1.0.0 ZIP and exact SHA-256 after publication; verify byte parity against V2.7.0 before replacing the local canonical source with generated standalone copies. Preserve existing paths, wire versions, seven-skill installation, runtime behavior and approval boundaries. Keep Director-specific community showcase schema local. No runtime downloads, Java dependency or mandatory Agent/Studio service. Test offline installation, generated-copy integrity, compatibility and rejection of mismatched digests. Existing V2.8 skill-quality work remains in scope; V2.9 retains reusable skill package distribution. No release or adoption claim before acceptance.
+
 **Proposed; next milestone.** Audit all seven skills and existing runtime helpers against V2.7 evidence. Prioritize concise instructions, approval-safe revisions, onboarding, independent host compatibility and the deferred acceptance gaps. Publish compatible versioned Project Bible and handoff fixtures for optional Agent and Studio consumers. No standalone agent engine or mandatory service.
 
 **Exit:** exact-candidate regression, packaging, schema and security checks; fresh host and independent-user evidence reported with explicit gaps; no breaking changes without reviewed migration.
@@ -116,7 +118,7 @@ Software release GO authorized and publication owner-confirmed with remaining li
 
 ### V3 scope and historical research
 
-Owner decision (2026-11-28): autonomous agent orchestration, model gateways, durable agent execution, agent memory, tool execution and agent observability belong to the independent private Universal AI Film Agent project (Java 25, Spring Boot, DDD). Director retains all seven skills, canonical filmmaking knowledge, versioned contracts and its existing portable supporting runtime. No Java dependency or Agent service is required to use Director.
+Owner decision (2026-11-28): autonomous agent orchestration, model gateways, durable agent execution, agent memory, tool execution and agent observability belong to the independent private Universal AI Film Agent project (Java 25, Spring Boot, DDD). Director retains all seven skills, canonical filmmaking knowledge, bundled versioned contract copies and its existing portable supporting runtime. Shared schema ownership belongs to Contracts. No Java dependency or Agent service is required to use Director.
 
 The former A0–A6 track and V3 engine implementation sequence are superseded as active Director plans. Preserve prior roadmap revisions in Git history and existing [architecture research](https://github.com/universal-ai-film/universal-ai-film-director/blob/4a8ca0cea7ed71fa84d858363c7e8f3ddd2c4f0d/docs/architecture.md) and [feasibility evidence](https://github.com/universal-ai-film/universal-ai-film-director/blob/4a8ca0cea7ed71fa84d858363c7e8f3ddd2c4f0d/research/v3/README.md) as historical scoped evidence; they do not select the Agent stack or authorize further standalone engine implementation here. No research files, skills, runtime code or released tags are removed.
 
@@ -135,7 +137,7 @@ The [Studio roadmap](https://github.com/universal-ai-film/universal-ai-film-stud
 | **E5 — Assembly and QA** | Evidence-aware sound/video/export QA and repair impact | Post-S6 timeline and local rendering | Rights-cleared playable files, independent quality inspection |
 | **E6 — Hybrid workflows** | Mode-aware AI/live-action contracts and safety/consent rules | Future mode-aware creator workspace | Separate independent workflow validation before hybrid claims |
 
-**Compatibility policy:** Director owns canonical versioned schemas; Agent and Studio pin released immutable revisions and maintain consumer fixtures. Never silently drop unknown fields from a purported lossless export. Breaking contract changes require coordinated reviewed PRs, not assumed automatic upgrades. Studio S0 may proceed independently; S1/S2 may be authorized with unrelated gaps explicitly documented.
+**Compatibility policy:** Contracts owns canonical shared schemas; Director, Agent and Studio pin released immutable revisions and maintain consumer fixtures. Never silently drop unknown fields from a purported lossless export. Breaking contract changes require coordinated reviewed PRs, not assumed automatic upgrades. Studio S0 may proceed independently; S1/S2 may be authorized with unrelated gaps explicitly documented.
 
 ## Delivery, adoption and governance
 
@@ -362,7 +364,7 @@ Historical phase mapping: architecture and planning tests → V2.0 baseline; fiv
 3. **No simulated evidence:** distinguish implementation, CI checks, independent host runs, human-reviewed footage, external-user trials and authorization. Record exact PR/commit and relevant logs for milestone closure.
 4. **Separate approvals:** PR merge, software release, creative decisions, provider access, paid execution and film publication are different gates. **Production GO remains HOLD**.
 5. **Release gate:** only create a tag or GitHub release after exact-SHA validation, applicable security/rights review and separate owner authorization. No permanent release branch required.
-6. **Next practical step (current):** prepare V2.8 skill quality and contract work on main and revise V3 portable skills design through scoped PRs to main; retain deferred independent-user, cross-host and real-media evidence. Studio proceeds independently. V3.0–V3.4 remain proposals, not implementation GO.
+6. **Next practical step (current):** prepare V2.8 skill quality and pinned Contracts adoption work on main and revise V3 portable skills design through scoped PRs to main; retain deferred independent-user, cross-host and real-media evidence. Studio proceeds independently. V3.0–V3.4 remain proposals, not implementation GO.
 
 
 ## Two-year product roadmap — November 2026 to November 2028
