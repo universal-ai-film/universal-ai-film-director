@@ -72,3 +72,8 @@ At production packet, final continuity review and delivery, explicitly report as
 
 At final continuity review (including document-only review) and delivery, provide a concise **Final production authorization summary** with separate entries for creative approval (exact revisions), planning completion, actual media inspection (NOT_INSPECTED if absent), Production GO, provider execution authorization, publication authorization, remaining blockers and next required user decision. Derive each entry from current evidence and the existing authorization/permission ledger; missing or ambiguous authorization remains HOLD/not authorized. A RECORDED_ONLY permission is not an enabled execution flag. Approval of screenplay, storyboard, sound plan or production packet never authorizes generation, spending or publication. Keep specialist proposals non-authoritative and do not advance blocked planning-only runtime stages merely to report a document review.
 
+
+
+## Formal specialist handoff
+
+Validate every formal proposal against the installed `assets/handoff.schema.json` (wire contract 2.0). Require contract_version, project_id, request_id, origin, compatible stage, positive integer input_revision, status PROPOSED, proposed_artifact (id, positive integer revision, kind), provenance (kind AGENT_DRAFT, evidence_ref or null), and required_authorization (unique applicable identifiers or empty array). Optional dependencies and assumptions use their named arrays. Missing identifiers or revisions block formal handoff; do not invent them. Informal creative advice does not require an envelope. Reject stale or duplicate replies and preserve separate approval and execution authority.
