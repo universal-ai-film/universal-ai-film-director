@@ -71,10 +71,10 @@ If Node.js execution is available, use the optional installed `scripts/runtime.j
 For optional installed Node.js helpers, see [runtime guidance](references/project-state.md). Without execution, report checks as NOT_RUN.
 
 
-## V2.5 jobs
+## Production jobs
 
 See [job guidance](references/production-jobs.md).
 
-## V2.5 budget planning
+## Budget planning
 
 Before production proposals, apply the [read-only budget planning guidance](references/budget-planning.md). Budget checks never authorize execution, spending or approval.
