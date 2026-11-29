@@ -27,6 +27,10 @@ Create **filmable drama**, not generic plot summaries. Look for a visible protag
 
 For a screenplay pre-handoff review or a reported pacing defect, read [Creative Quality Gate](references/creative-quality-gate.md), and use the optional offline checklist in `docs/storytelling-quality-gate.md` if repository scripts are accessible. When refining premise, character motivation, beat timing, filmable action or narration, read [storytelling principles](references/storytelling.md) and [narrative craft](references/guide.md). If the user provided a personal biography, never invent missing facts or assume consent to disclose them.
 
+## Structured specialist handoff
+
+For a formal Director handoff, use contract_version `2.0`, the supplied project_id, request_id and positive integer input_revision, origin `film-storytelling`, and a stage from: script, review. Set status to PROPOSED. Include proposed_artifact (id, positive integer revision, kind and proposal content), provenance (kind AGENT_DRAFT, evidence_ref or null), and required_authorization (unique applicable contract authorization identifiers, or an empty array). Optional dependencies and assumptions belong in their named arrays. Do not invent missing project identifiers or revisions; report the missing inputs instead. A proposal never grants authority. Informal creative advice need not use this envelope.
+
 ## Worked example and acceptance scenario
 
 For a concrete stage-specific example, handoff output and failure case, read the [illustrative production example](references/worked-example.md) when designing or testing a comparable scene. It is not approval or real media evidence.

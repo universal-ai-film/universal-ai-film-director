@@ -23,6 +23,10 @@ Consult [sound craft](references/guide.md).
 - For brief decisions use [sound craft](references/guide.md) and [audio design](references/audio-design.md).
 - Create the cue sheet from the [audio timeline template](assets/audio-timeline-template.md). Label planned media vs real supplied or generated audio, and preserve locked visual edits on audio repair.
 
+## Structured specialist handoff
+
+For a formal Director handoff, use contract_version `2.0`, the supplied project_id, request_id and positive integer input_revision, origin `film-sound-direction`, and a stage from: sound, review, delivery. Set status to PROPOSED. Include proposed_artifact (id, positive integer revision, kind and proposal content), provenance (kind AGENT_DRAFT, evidence_ref or null), and required_authorization (unique applicable contract authorization identifiers, or an empty array). Optional dependencies and assumptions belong in their named arrays. Do not invent missing project identifiers or revisions; report the missing inputs instead. A proposal never grants authority. Informal creative advice need not use this envelope.
+
 ## Worked example and acceptance scenario
 
 For a concrete stage-specific example, handoff output and failure case, read the [illustrative production example](references/worked-example.md) when designing or testing a comparable scene. It is not approval or real media evidence.

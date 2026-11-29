@@ -41,7 +41,7 @@ For a usable non-sensitive brief, make progress in the first reply: recover the 
 
 ## State and handoff
 
-Keep the Project Bible readable even without JSON or persistent storage. For each proposed handoff record `request_id`, `project_id`, `origin`, `input_revision`, `status=PROPOSED`, `proposed_artifact`, `provenance` and any required user authorization. Reject stale replies or duplicates; never rewrite previously approved work silently.
+Keep the Project Bible readable even without JSON or persistent storage. For formal handoffs follow the [project state](references/project-state.md) contract procedure. Reject stale replies or duplicates; never rewrite previously approved work silently.
 
 Use [director procedures](references/guide.md) for checkpoint, continuity and defects. At production packet, final review and delivery, explicitly report rights and the final authorization summary per [project state](references/project-state.md), including planning-only.
 
