@@ -24,6 +24,10 @@ Consult [shot craft](references/guide.md) for camera and timing review. Do not c
 - For the production plan use the [shot plan template](assets/shot-plan-template.md) and [storyboard template](assets/storyboard-template.md). Reconcile total duration including transition overlaps.
 - Use [shot craft](references/guide.md) for decision checks; templates are proposals, not finished clips.
 
+## Structured specialist handoff
+
+For a formal Director handoff, use contract_version `2.0`, the supplied project_id, request_id and positive integer input_revision, origin `film-cinematography`, and a stage from: storyboard, generator, review. Set status to PROPOSED. Include proposed_artifact (id, positive integer revision, kind and proposal content), provenance (kind AGENT_DRAFT, evidence_ref or null), and required_authorization (unique applicable contract authorization identifiers, or an empty array). Optional dependencies and assumptions belong in their named arrays. Do not invent missing project identifiers or revisions; report the missing inputs instead. A proposal never grants authority. Informal creative advice need not use this envelope.
+
 ## Worked example and acceptance scenario
 
 For a concrete stage-specific example, handoff output and failure case, read the [illustrative production example](references/worked-example.md) when designing or testing a comparable scene. It is not approval or real media evidence.
