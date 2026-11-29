@@ -22,7 +22,7 @@ Consult [shot craft](references/guide.md) for camera and timing review. Do not c
 - For shot sizes, screen direction, motivated moves and camera meanings: [camera grammar](references/camera-grammar.md).
 - For scene spatial continuity, light sources, palette and composition: [lighting and composition](references/lighting-composition.md).
 - For the production plan use the [shot plan template](assets/shot-plan-template.md) and [storyboard template](assets/storyboard-template.md). Reconcile total duration including transition overlaps.
-- Use [shot craft](references/guide.md) for decision checks; templates are proposals, not finished clips.
+- Templates are proposals, not finished clips.
 
 ## Structured specialist handoff
 
