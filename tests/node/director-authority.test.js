@@ -68,7 +68,7 @@ test('an already approved gate cannot be silently replaced by another proposal',
  assert.throws(()=>proposeGate(p,{expected_revision:p.revision,gate:'script',version:'SCRIPT-V2',artifact_ref:'replacement',proposal_id:'gate-3'}),/Previously approved gate/);
 });
 test('Project Bible schema does not silently permit setting operational flags to true',()=>{
- const schema=require('../../contracts/project-bible.schema.json');
+ const schema=require('../../skills/universal-ai-film-director/assets/project-bible.schema.json');
  for(const k of ['production_go','provider_job_allowed','publication_allowed'])
   assert.equal(schema.properties.authorization.properties[k].const,false,k);
 });
