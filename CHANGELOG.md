@@ -6,7 +6,9 @@ tags, not by duplicated skill source folders.
 
 ## [Unreleased]
 
-### V2.8.0 candidate — not published
+## [2.8.0] — 2026-11-30
+
+Published 2026-11-30 per owner confirmation; intended candidate `78dd8e0869b2dbaf72ff890b25e93aaeb6d1210e`. PR #317 validation, CodeQL, secret scan and private pre-production passed; exact final merge CI and published tag target not independently verified. Independent creator and real-media acceptance remain deferred.
 
 - Remove intermediate root `contracts/` directory. Repository consumers must migrate shared schema paths to `skills/universal-ai-film-director/assets/` or the canonical npm package; showcase schema moves to `community/`. Existing installed skill paths and wire versions are unchanged.
 
@@ -15,7 +17,7 @@ tags, not by duplicated skill source folders.
 - Add 15 isolated positive and negative upstream verification tests for package identity, missing files and byte drift.
 - Clarify standalone installation and expand existing Skills CLI smoke triggers. Preserve all seven skill payloads and existing approval boundaries.
 
-Implementation baseline `f05bcfaa512c5b074ff10e0b07d444d403a13341`: PRs #312–#316 merged. [Linux/Windows validation](https://github.com/universal-ai-film/universal-ai-film-director/actions/runs/46423731171), [installation smoke](https://github.com/universal-ai-film/universal-ai-film-director/actions/runs/46423731215), [CodeQL](https://github.com/universal-ai-film/universal-ai-film-director/actions/runs/46423731051), [secret scan](https://github.com/universal-ai-film/universal-ai-film-director/actions/runs/46423731227) and [private pre-production](https://github.com/universal-ai-film/universal-ai-film-director/actions/runs/46423731375) passed on PR #316 head `9dd4ac3dca60d3730b89494b39605afff91a0555`. Post-merge workflow lookup returned no runs; exact-candidate verification remains pending. Fresh live host invocation, independent creator testing and real-media QA remain NOT_RUN/NOT_VERIFIED. No production authorization or release approval is implied.
+Implementation baseline `f05bcfaa512c5b074ff10e0b07d444d403a13341`: PRs #312–#316 merged. [Linux/Windows validation](https://github.com/universal-ai-film/universal-ai-film-director/actions/runs/46423731171), [installation smoke](https://github.com/universal-ai-film/universal-ai-film-director/actions/runs/46423731215), [CodeQL](https://github.com/universal-ai-film/universal-ai-film-director/actions/runs/46423731051), [secret scan](https://github.com/universal-ai-film/universal-ai-film-director/actions/runs/46423731227) and [private pre-production](https://github.com/universal-ai-film/universal-ai-film-director/actions/runs/46423731375) passed on PR #316 head `9dd4ac3dca60d3730b89494b39605afff91a0555`. Post-merge workflow lookup returned no runs; exact-candidate verification remains pending. Fresh live host invocation, independent creator testing and real-media QA remain NOT_RUN/NOT_VERIFIED. No production authorization is implied.
 
 ## [2.7.0] — 2026-11-22
 
