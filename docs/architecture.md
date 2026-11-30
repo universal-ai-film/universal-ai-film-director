@@ -44,7 +44,7 @@ skills/                         # seven portable installable skills, one source 
   film-video-production/
   film-sound-direction/
   film-continuity-qa/
-contracts/                      # shared current contracts, version-neutral paths
+community/                      # Director-owned showcase schema
 scripts/                        # canonical deterministic Node.js utilities + bundle builders
 tests/                          # offline validation and regression evidence
 docs/                           # current architecture, roadmap, installation
@@ -54,7 +54,7 @@ Do not keep a duplicate root `SKILL.md` or mirror runtime files under root `engi
 
 ## Handoff and project state
 
-The Director uses canonical `contracts/project-bible.schema.json` and specialist `contracts/handoff.schema.json` when machine-readable state is useful. Both are repository authoring contracts, **not guaranteed to be installed alongside individual skills**. Each `SKILL.md` also explains the essential contract so it can work as a standalone portable instruction.
+The Director uses canonical `skills/universal-ai-film-director/assets/project-bible.schema.json` and specialist `skills/universal-ai-film-director/assets/handoff.schema.json` when machine-readable state is useful. Both are bundled in the Director skill from the pinned npm Contracts package; individual specialists need not include these files. Each `SKILL.md` also explains the essential contract so it can work as a standalone portable instruction.
 
 Specialist replies reference the current `project_id`, `input_revision`, request ID and PROPOSED artifact; the Director rejects stale proposals and keeps approval, locked shot and provider permission ledgers separate. Tests cannot prove a model followed instructions; agent acceptance requires real transcripts.
 
@@ -62,7 +62,7 @@ Specialist replies reference the current `project_id`, `input_revision`, request
 
 1. Director reads the canonical Project Bible and chooses the specialist for the next unfinished planning stage: storytelling for script; visual direction for Visual Bible; cinematography for storyboard; sound direction for audio plan; video production for generator-ready shot packets; continuity QA for document/media-evidence review. Specialists may be consulted again for scoped revisions.
 2. Director supplies the project ID, current revision, relevant approved artifact versions, constraints, continuity anchors, request ID, and exact requested output. Missing approvals remain missing; they are not assumed.
-3. Specialist returns a `PROPOSED` handoff using `contracts/handoff.schema.json`, including `stage`, `origin`, `input_revision`, `proposed_artifact`, `provenance` and `required_authorization`. An agent draft is not an approved or rendered asset.
+3. Specialist returns a `PROPOSED` handoff using `skills/universal-ai-film-director/assets/handoff.schema.json`, including `stage`, `origin`, `input_revision`, `proposed_artifact`, `provenance` and `required_authorization`. An agent draft is not an approved or rendered asset.
 4. Director validates the handoff against the canonical state using `validateProposal`/`recordProposal` where Node.js is available, or the equivalent documented checks in portable single-agent mode. Reject wrong project, stale revision, duplicate request ID, malformed fields and unsupported authority claims.
 5. Director reconciles dependencies and conflicts before presenting the proposal. Script, Visual Bible and storyboard approvals require separate, exact user evidence through the existing approval gates. Other specialist outputs remain proposals until reviewed under the applicable stage rules.
 6. For rejected proposals or scoped revisions, retain the previous approved version and its locks, record the changed IDs and identify downstream work needing review. No provider job, media inspection or publication is implied.
