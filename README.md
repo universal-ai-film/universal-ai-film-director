@@ -8,8 +8,8 @@ Turn your film idea into a cinematic production plan with an AI Director and six
 
 **Open source · AI Agent Skills · No paid tools required for planning**
 
-[![Stable release](https://img.shields.io/badge/stable-v2.7.0-blue)](https://github.com/universal-ai-film/universal-ai-film-director/releases/tag/v2.7.0)
-[![Next milestone](https://img.shields.io/badge/next-v2.8-orange)](docs/ROADMAP.md)
+[![Stable release](https://img.shields.io/badge/stable-v2.8.0-blue)](https://github.com/universal-ai-film/universal-ai-film-director/releases/tag/v2.8.0)
+[![Next milestone](https://img.shields.io/badge/next-v2.9-orange)](docs/ROADMAP.md)
 [![Validate skills](https://github.com/universal-ai-film/universal-ai-film-director/actions/workflows/validate.yml/badge.svg)](https://github.com/universal-ai-film/universal-ai-film-director/actions/workflows/validate.yml)
 [![Install smoke](https://github.com/universal-ai-film/universal-ai-film-director/actions/workflows/skills-install-smoke.yml/badge.svg)](https://github.com/universal-ai-film/universal-ai-film-director/actions/workflows/skills-install-smoke.yml)
 [![MIT](https://img.shields.io/badge/code%20license-MIT-green)](LICENSE)
@@ -19,7 +19,7 @@ Turn your film idea into a cinematic production plan with an AI Director and six
 </div>
 
 
-> **Latest stable: [v2.7.0](https://github.com/universal-ai-film/universal-ai-film-director/releases/tag/v2.7.0).** Planning skills are available now; independent new-user testing and media-generation quality remain unverified. [Release details and limitations](#-releases-and-roadmap).
+> **Latest stable: [v2.8.0](https://github.com/universal-ai-film/universal-ai-film-director/releases/tag/v2.8.0).** Planning skills are available now; independent new-user testing and media-generation quality remain unverified. [Release details and limitations](#-releases-and-roadmap).
 
 ## ✨ What can you create?
 
@@ -80,7 +80,7 @@ You do **not** need video credits, a paid generator, or all seven skills to begi
 
 **New to Agent Skills?** Start with the Director-only command above. Installing all six specialists is optional; one compatible agent can guide the workflow.
 
-**Help us validate V2.7 with independent creators:** if you're a new user, try this first-film flow and [report your agent, installation outcome, and first result](https://github.com/universal-ai-film/universal-ai-film-director/issues/new). Do not include credentials, private transcripts, or personal media.
+**Help us validate Director with independent creators:** if you're a new user, try this first-film flow and [report your agent, installation outcome, and first result](https://github.com/universal-ai-film/universal-ai-film-director/issues/new). Do not include credentials, private transcripts, or personal media.
 
 ## 🎬 Meet your AI film crew
 
@@ -122,7 +122,7 @@ flowchart TD
 
 ## 🧩 Skills architecture
 
-Director remains public and independently usable. V2.8 targets adoption of pinned [Universal AI Film Contracts](https://github.com/universal-ai-film/universal-ai-film-contracts) releases with verified standalone schema copies; V2.7.0 retains its existing bundled contracts. The V2.8 development branch (main) now verifies its bundled shared schemas against the pinned npm Contracts 1.0.0 dependency; V2.8 is not yet released. Future standalone autonomous orchestration belongs to the separate Universal AI Film Agent project; Studio is an optional visual workspace. No Agent service is required.
+Director remains public and independently usable. V2.8 adopts pinned [Universal AI Film Contracts](https://github.com/universal-ai-film/universal-ai-film-contracts) 1.0.0 through npm with verified standalone schema copies. No Java, Maven or Agent service is required. Autonomous orchestration belongs to Agent; Studio is an optional visual workspace.
 
 **You remain the final creative authority.** The Director coordinates the six specialist disciplines, checks their proposals against approved work, and presents decisions for your review. Specialists do not independently approve or override locked shots.
 
@@ -204,12 +204,13 @@ The owner has accepted focused text-only checkpoint recovery, scoped revision, c
 | [v2.4.0](https://github.com/universal-ai-film/universal-ai-film-director/releases/tag/v2.4.0) | Previous stable; owner-confirmed released 2026-11-15 (limited) | Character & World Memory, scoped Smart Film Repair planning, byte-integrity checks and portable runtimes; real-media quality and independent end-to-end acceptance NOT_VERIFIED |
 | [v2.5.0](https://github.com/universal-ai-film/universal-ai-film-director/releases/tag/v2.5.0) | Previous stable; released 2026-11-15 | Intelligent Budget Director, mock production jobs, metadata/export QA, recovery bundles and deterministic five-shot acceptance; independent agent-host and actual media inspection NOT_VERIFIED |
 | [v2.6.0](https://github.com/universal-ai-film/universal-ai-film-director/releases/tag/v2.6.0) | Previous stable; released 2026-11-15 | Maintained planning templates, portable versioned contracts, community showcase metadata and expanded deterministic tests; independent onboarding NOT_RUN, Studio integration and real-media quality NOT_VERIFIED |
-| [v2.7.0](https://github.com/universal-ai-film/universal-ai-film-director/releases/tag/v2.7.0) | **Latest stable; released 2026-11-22** | Reliability, cross-platform regression and owner-operated planning acceptance; independent and real-media gaps disclosed |
-| **V2.8–V2.9 (proposed)** | Skills quality and packaging | Portability, reusable contracts and versioned skill packages |
+| [v2.7.0](https://github.com/universal-ai-film/universal-ai-film-director/releases/tag/v2.7.0) | Released 2026-11-22 | Reliability, cross-platform regression and owner-operated planning acceptance; independent and real-media gaps disclosed |
+| [v2.8.0](https://github.com/universal-ai-film/universal-ai-film-director/releases/tag/v2.8.0) | **Latest stable; released 2026-11-30** | Canonical contracts, native npm tooling and portable skills |
+| **V2.9 (proposed)** | Consumer-informed skills improvements | Compatibility and creator feedback |
 | **V3.0–V3.4 (proposed)** | Portable skills and live-action | Next-generation skills, pre-production, on-set, post-production and full-workflow validation |
 | **V4 (future candidate)** | Not scheduled | Unified AI/live-action Visual Film Studio; hybrid production remains a separate research idea |
 
-**Two-mode direction (proposal, not current capability):** AI Filmmaking remains the existing workflow. Future Live-Action Filmmaking assistance would support real crews, actors, cameras and locations while sharing the Director, six specialist skills, Project Bible, approvals, budget and continuity contracts. Physical set safety, consent, permissions and final decisions remain human responsibilities. V2.7 is released with scoped acceptance and explicitly accepted limitations; V2.8 is the next proposed milestone; V3.1–V3.4 require separate implementation and validation approvals.
+**Two-mode direction (proposal, not current capability):** AI Filmmaking remains the existing workflow. Future Live-Action Filmmaking assistance would support real crews, actors, cameras and locations while sharing the Director, six specialist skills, Project Bible, approvals, budget and continuity contracts. Physical set safety, consent, permissions and final decisions remain human responsibilities. V2.7 is released with scoped acceptance and explicitly accepted limitations; V2.8 is released; V2.9 is the next proposed milestone; V3.1–V3.4 require separate implementation and validation approvals.
 
 The [canonical roadmap](docs/ROADMAP.md) defines proposed milestones and acceptance gates; it does not authorize release or provider spending. **Production GO remains HOLD.** Published releases remain identifiable by their tags; `main` is the V2.x integration branch, not a guarantee that every commit is a tagged release. See [CHANGELOG](CHANGELOG.md).
 
