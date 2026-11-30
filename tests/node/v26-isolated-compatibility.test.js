@@ -29,12 +29,12 @@ test('isolated installed skill payloads retain entrypoints and runtime without r
 test('external read-only snapshot consumer runs from a standalone copied distribution',t=>{
  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'v26-consumer-'));
  t.after(()=>fs.rmSync(tmp,{recursive:true,force:true}));
- for(const dir of ['scripts','contracts'])fs.mkdirSync(path.join(tmp,dir));
+ for(const dir of ['scripts','skills/universal-ai-film-director/assets'])fs.mkdirSync(path.join(tmp,dir),{recursive:true});
  for(const file of ['project-contracts.js','project-snapshot.js'])fs.copyFileSync(path.join(root,'scripts',file),path.join(tmp,'scripts',file));
- for(const file of ['project-bible.schema.json','project-snapshot.schema.json'])fs.copyFileSync(path.join(root,'contracts',file),path.join(tmp,'contracts',file));
+ for(const file of ['project-bible.schema.json','project-snapshot.schema.json'])fs.copyFileSync(path.join(root,'skills/universal-ai-film-director/assets',file),path.join(tmp,'skills/universal-ai-film-director/assets',file));
  const {newProject}=require(path.join(tmp,'scripts/project-contracts.js'));
  const {createProjectSnapshot}=require(path.join(tmp,'scripts/project-snapshot.js'));
- const schema=JSON.parse(fs.readFileSync(path.join(tmp,'contracts/project-snapshot.schema.json'),'utf8'));
+ const schema=JSON.parse(fs.readFileSync(path.join(tmp,'skills/universal-ai-film-director/assets/project-snapshot.schema.json'),'utf8'));
  const project=newProject('isolated-consumer');
  const before=structuredClone(project);
  const snapshot=createProjectSnapshot(project);
