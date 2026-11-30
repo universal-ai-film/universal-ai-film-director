@@ -7,13 +7,13 @@ const path = require('node:path');
 const { verify } = require('../schema/verify-upstream-contracts.js');
 const names = ['project-bible.schema.json', 'handoff.schema.json', 'project-snapshot.schema.json'];
 const upstream = 'node_modules/@universal-ai-film/contracts';
-const dirs = [upstream + '/contracts', 'contracts', 'skills/universal-ai-film-director/assets'];
+const dirs = [upstream + '/contracts', 'skills/universal-ai-film-director/assets'];
 function fixture(t) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'v28-contracts-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   for (const dir of dirs) {
     fs.mkdirSync(path.join(root, dir), { recursive: true });
-    for (const name of names) fs.copyFileSync(path.resolve(__dirname, '../../contracts', name), path.join(root, dir, name));
+    for (const name of names) fs.copyFileSync(path.resolve(__dirname, '../../skills/universal-ai-film-director/assets', name), path.join(root, dir, name));
   }
   fs.writeFileSync(path.join(root, upstream, 'package.json'), JSON.stringify({ name: '@universal-ai-film/contracts', version: '1.0.0' }));
   return root;
