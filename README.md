@@ -122,7 +122,7 @@ flowchart TD
 
 ## 🧩 Skills architecture
 
-Director remains public and independently usable. V2.8 targets adoption of pinned [Universal AI Film Contracts](https://github.com/universal-ai-film/universal-ai-film-contracts) releases with verified standalone schema copies; V2.7.0 retains its existing bundled contracts. Adoption is planned, not implemented. Future standalone autonomous orchestration belongs to the separate Universal AI Film Agent project; Studio is an optional visual workspace. No Agent service is required.
+Director remains public and independently usable. V2.8 targets adoption of pinned [Universal AI Film Contracts](https://github.com/universal-ai-film/universal-ai-film-contracts) releases with verified standalone schema copies; V2.7.0 retains its existing bundled contracts. The V2.8 development branch (main) now verifies its bundled shared schemas against the pinned npm Contracts 1.0.0 dependency; V2.8 is not yet released. Future standalone autonomous orchestration belongs to the separate Universal AI Film Agent project; Studio is an optional visual workspace. No Agent service is required.
 
 **You remain the final creative authority.** The Director coordinates the six specialist disciplines, checks their proposals against approved work, and presents decisions for your review. Specialists do not independently approve or override locked shots.
 
@@ -139,7 +139,7 @@ Each skill has a `SKILL.md` entrypoint and task-specific references. The [archit
 
 ## 🤖 Agent compatibility
 
-The skills use portable Markdown instructions; **no Python runtime or generator API key is required to install them**.
+The skills use portable Markdown instructions; **no Python, Java, Maven or generator API key is required to install them**. The Skills CLI uses Node.js/npm; installed skill payloads do not require a separate Contracts package.
 
 | Environment | Current evidence |
 | --- | --- |
