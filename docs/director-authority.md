@@ -28,7 +28,7 @@ With no user-supplied clip, any report of repeated frames is a USER_REPORT rathe
 - No replacement of source assets or mass unlock
 - No auto-execution of recorded permission grants; operational flags remain false
 - No assumptions about the availability of actual video or audio
-- Current v2 contracts are kept in `contracts/`; historic v1 resides at its Git release tag, not in duplicate version folders
+- Current v2 shared contracts are bundled in `skills/universal-ai-film-director/assets/` from the pinned npm package; historic v1 resides at its Git release tag, not in duplicate version folders
 
 ## Offline acceptance
 
