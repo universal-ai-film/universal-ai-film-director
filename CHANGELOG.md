@@ -8,6 +8,8 @@ tags, not by duplicated skill source folders.
 
 ### V2.8.0 candidate — not published
 
+- Remove intermediate root `contracts/` directory. Repository consumers must migrate shared schema paths to `skills/universal-ai-film-director/assets/` or the canonical npm package; showcase schema moves to `community/`. Existing installed skill paths and wire versions are unchanged.
+
 - Adopt canonical Contracts 1.0.0 through an exact development-only npm dependency and integrity lockfile; preserve the three bundled shared schemas and Director-specific community showcase schema.
 - Remove the Maven build and Java CI requirement; verify upstream byte parity with npm ci on Linux and Windows.
 - Add 21 isolated positive and negative upstream verification tests for package identity, missing files and byte drift.
