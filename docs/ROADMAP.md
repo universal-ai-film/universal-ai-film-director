@@ -93,7 +93,7 @@ Software release GO authorized and publication owner-confirmed with remaining li
 
 **Owner-approved distribution direction (2026-11-30):** implement through scoped PRs in this order:
 
-1. Audit existing packaging, schema synchronization, manifest and installation paths; remove obsolete Maven Skills packaging only where present, preserving compatible native metadata.
+1. Audit existing packaging, schema synchronization, manifest and installation paths; remove obsolete Maven Skills packaging only where present, preserving compatible native metadata. Defer formal package manifests until Agent consumer requirements justify them; no new manifest format is required for V2.8.
 2. Use a Node.js build-time resolver for the pinned Contracts Maven Central artifact. Verify a pinned SHA-256 digest before extracting only expected schema entries; reject missing, unexpected or mismatched inputs and unsafe archive paths. Reuse existing schema-copy tooling; generated copies remain available for GitHub-source and offline installations. No Maven or Java requirement for Director development or users.
 3. Preserve npm regression commands, all seven native skill entrypoints, existing npx Skills CLI installation and portable ZIP distribution. No npm registry publication required; defer Contracts npm publication until Studio needs it.
 4. Verify clean Linux/Windows builds, schema parity, offline installation, negative integrity tests and portable consumer fixtures. Agent integration is separately owned; no live integration claim without evidence. Obtain exact-candidate CI and separate release approval.
@@ -104,7 +104,7 @@ Software release GO authorized and publication owner-confirmed with remaining li
 
 ## V2.9 — Consumer-informed skill improvements
 
-**Proposed.** Improve skill capabilities and compatibility based on V2.8 distribution and consumer feedback. V2.8 owns native skill packaging and pinned Contracts adoption; V2.9 is not a prerequisite for Agent V0.3. Preserve the existing public Skills CLI path and all seven entrypoints.
+**Proposed.** Improve skill capabilities and compatibility based on V2.8 distribution and consumer feedback. V2.8 owns native skill packaging and pinned Contracts adoption; neither Maven Skills packaging nor a new manifest format is required. V2.9 is not a prerequisite for Agent V0.3. Preserve the existing public Skills CLI path and all seven entrypoints.
 
 **Exit:** reproducible package validation, version mismatch rejection, compatibility tests and documented consumer integration boundaries.
 
