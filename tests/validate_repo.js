@@ -30,7 +30,7 @@ function validate(root=ROOT){
   if(fs.existsSync(path.join(root,dir)))errors.push('Obsolete root directory: '+dir);
  }
  if(fs.existsSync(path.join(root,'SKILL.md')))errors.push('Obsolete root SKILL.md');
- for(const p of ['README.md','CHANGELOG.md','CONTRIBUTING.md','LICENSE','contracts/project-bible.schema.json','contracts/handoff.schema.json','scripts/project-contracts.js','docs/architecture.md','docs/installation.md','docs/ROADMAP.md']){
+ for(const p of ['README.md','CHANGELOG.md','CONTRIBUTING.md','LICENSE','skills/universal-ai-film-director/assets/project-bible.schema.json','skills/universal-ai-film-director/assets/handoff.schema.json','scripts/project-contracts.js','docs/architecture.md','docs/installation.md','docs/ROADMAP.md']){
   if(!fs.existsSync(path.join(root,p)))errors.push('Missing: '+p);
  }
  const stack=[root];
