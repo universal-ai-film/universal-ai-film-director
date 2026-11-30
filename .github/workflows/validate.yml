@@ -14,14 +14,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '25'
       - name: Resolve and verify canonical Contracts
         run: |
-          mvn --batch-mode --no-transfer-progress clean generate-resources
-          node tests/schema/verify-upstream-contracts.js
+          npm install --ignore-scripts --no-audit --no-fund
+          npm run verify:contracts
       - name: Validate protected files
         run: node tests/regression/check_preservation.js
       - name: Validate repository structure and links
@@ -71,6 +67,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Resolve and verify canonical Contracts
+        run: |
+          npm install --ignore-scripts --no-audit --no-fund
+          npm run verify:contracts
       - name: Verify the Director entrypoint was checked out with CRLF
         run: node -e "const text = require('node:fs').readFileSync('skills/universal-ai-film-director/SKILL.md', 'utf8'); require('node:assert/strict').ok(text.startsWith('---\r\n'), 'Expected CRLF checkout')"
       - name: Validate protected files
