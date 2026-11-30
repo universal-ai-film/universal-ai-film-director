@@ -4,7 +4,8 @@ on:
   pull_request:
     paths:
       - 'skills/**'
-      - 'contracts/**'
+      - 'community/**'
+      - 'scripts/build-skill-contracts.js'
       - 'scripts/**'
       - 'tests/**'
       - 'docs/**'

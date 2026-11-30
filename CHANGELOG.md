@@ -8,9 +8,11 @@ tags, not by duplicated skill source folders.
 
 ### V2.8.0 candidate — not published
 
+- Remove intermediate root `contracts/` directory. Repository consumers must migrate shared schema paths to `skills/universal-ai-film-director/assets/` or the canonical npm package; showcase schema moves to `community/`. Existing installed skill paths and wire versions are unchanged.
+
 - Adopt canonical Contracts 1.0.0 through an exact development-only npm dependency and integrity lockfile; preserve the three bundled shared schemas and Director-specific community showcase schema.
 - Remove the Maven build and Java CI requirement; verify upstream byte parity with npm ci on Linux and Windows.
-- Add 21 isolated positive and negative upstream verification tests for package identity, missing files and byte drift.
+- Add 15 isolated positive and negative upstream verification tests for package identity, missing files and byte drift.
 - Clarify standalone installation and expand existing Skills CLI smoke triggers. Preserve all seven skill payloads and existing approval boundaries.
 
 Implementation baseline `247f6893aed86e1067fef6a954739d3be4997f2e`: PRs #312–#314 merged. [Linux/Windows validation](https://github.com/universal-ai-film/universal-ai-film-director/actions/runs/46418080296), [installation smoke](https://github.com/universal-ai-film/universal-ai-film-director/actions/runs/46418080272), [CodeQL](https://github.com/universal-ai-film/universal-ai-film-director/actions/runs/46418080096), [secret scan](https://github.com/universal-ai-film/universal-ai-film-director/actions/runs/46418080196) and [private pre-production](https://github.com/universal-ai-film/universal-ai-film-director/actions/runs/46418080103) passed on PR #314 head `c98161a291dbcbd003ce56f70b332d53394b4107`, not on the final release candidate. Post-merge workflow lookup returned no runs; exact-candidate verification remains pending. Fresh live host invocation, independent creator testing and real-media QA remain NOT_RUN/NOT_VERIFIED. No production authorization or release approval is implied.

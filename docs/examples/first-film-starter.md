@@ -25,7 +25,7 @@ Use [the canonical Project Bible template](../../skills/universal-ai-film-direct
 | Provider job permission | `false` |
 | Publication permission | `false` |
 
-These entries illustrate the human-readable template only. **Do not import this Markdown as schema-valid JSON**: the versioned machine contract is [`contracts/project-bible.schema.json`](../../contracts/project-bible.schema.json), and compatibility work belongs to V2.6 integration-contract development.
+These entries illustrate the human-readable template only. **Do not import this Markdown as schema-valid JSON**: the versioned machine contract is [`skills/universal-ai-film-director/assets/project-bible.schema.json`](../../skills/universal-ai-film-director/assets/project-bible.schema.json), and compatibility work belongs to V2.6 integration-contract development.
 
 ## 2. Shot plan starter
 

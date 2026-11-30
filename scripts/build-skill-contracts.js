@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 'use strict';
-// Canonical source: contracts/. Generated installable copies: Director assets/.
+// Canonical source: pinned npm Contracts package. Generated installable copies: Director assets/.
 const fs=require('node:fs');
 const path=require('node:path');
 const root=path.resolve(__dirname,'..');
@@ -8,7 +8,7 @@ const names=['project-bible.schema.json','handoff.schema.json','project-snapshot
 const dest=path.join(root,'skills/universal-ai-film-director/assets');
 let stale=false;
 for(const name of names){
- const source=fs.readFileSync(path.join(root,'contracts',name));
+ const source=fs.readFileSync(path.join(root,'node_modules/@universal-ai-film/contracts/contracts',name));
  const target=path.join(dest,name);
  if(process.argv.includes('--check')){
   if(!fs.existsSync(target)||!fs.readFileSync(target).equals(source)){

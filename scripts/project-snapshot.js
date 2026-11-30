@@ -6,7 +6,7 @@ const fail=message=>{throw new Error(message);};
 function createProjectSnapshot(project){
  validateProject(project);
  // Fail closed on unknown top-level fields; never silently discard future authority-bearing data.
- const schema=require('../contracts/project-bible.schema.json');
+ const schema=require('../skills/universal-ai-film-director/assets/project-bible.schema.json');
  const allowed=new Set(Object.keys(schema.properties));
  if(Object.keys(project).some(key=>!allowed.has(key)))fail('Unknown Project Bible field; update snapshot contract before export');
  if(!Array.isArray(project.gate_proposals||[])||!Array.isArray(project.memory_anchors||[]))fail('Invalid snapshot collections');

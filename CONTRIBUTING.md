@@ -21,7 +21,7 @@ authorization. Git tags record previous releases; never add `v2/` or
 
 ## Community showcase submissions (V2.6 metadata)
 
-The [versioned showcase metadata schema](contracts/community-showcase.schema.json) defines a **submission record**, not a gallery website or an upload workflow. This contract is repository-level and is not bundled into individual installed skills.
+The [versioned showcase metadata schema](community/community-showcase.schema.json) defines a **submission record**, not a gallery website or an upload workflow. This contract is repository-level and is not bundled into individual installed skills.
 
 A contributor may propose a short showcase with a title, summary, credited creator, the actual skills used, and per-asset origin/rights evidence. Use `UNKNOWN` and `NOT_VERIFIED` when provenance or license terms are missing. **Do not invent license grants, source-media inspection, independent agent execution or owner consent.**
 

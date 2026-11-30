@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const root=path.resolve(__dirname,'../..');
-const schema=JSON.parse(fs.readFileSync(path.join(root,'contracts/community-showcase.schema.json'),'utf8'));
+const schema=JSON.parse(fs.readFileSync(path.join(root,'community/community-showcase.schema.json'),'utf8'));
 const contributing=fs.readFileSync(path.join(root,'CONTRIBUTING.md'),'utf8');
 test('community metadata is versioned, closed and uses seven canonical skills',()=>{
  assert.equal(schema.properties.schema_version.const,'1.0');

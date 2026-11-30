@@ -14,7 +14,7 @@ test('Specialists do not claim automatic real-media generation or project approv
  assert(read('skills/film-video-production/SKILL.md').includes('BLOCKED_NO_PROVIDER'));
 });
 test('No version folders or duplicate root skill source remain',()=>{
- for(const p of ['SKILL.md','engine','adapters','references','schemas','templates','examples','skills/v1','skills/v2','contracts/v1','contracts/v2'])assert(!fs.existsSync(path.join(root,p)),p);
+ for(const p of ['SKILL.md','engine','adapters','references','schemas','templates','examples','skills/v1','skills/v2','contracts'])assert(!fs.existsSync(path.join(root,p)),p);
 });
 
 test('all 31 historical v1 filmmaking references and templates have current modular equivalents',()=>{
