@@ -84,7 +84,7 @@ for(const [origin,allowed] of Object.entries(matrix))for(const stage of stages)
  });
 if(!process.env.V27_RUNTIME_ROOT){
  test('F09 schema matrix matches tested runtime responsibilities',()=>{
-  const schema=require('../../contracts/handoff.schema.json');
+  const schema=require('../../skills/universal-ai-film-director/assets/handoff.schema.json');
   assert.deepEqual(Object.fromEntries(schema.allOf.map(rule=>[rule.if.properties.origin.const,rule.then.properties.stage.enum])),matrix);
  });
  for(const skill of ['universal-ai-film-director',...Object.keys(matrix)])test('installed runtime enforces authority/handoff integrity: '+skill,()=>{
