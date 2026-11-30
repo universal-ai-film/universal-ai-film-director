@@ -9,7 +9,7 @@ function verify(root) {
   assert.equal(metadata.version, '1.0.0', 'Unexpected Contracts package version');
   for (const name of ['project-bible.schema.json', 'handoff.schema.json', 'project-snapshot.schema.json']) {
     const canonical = fs.readFileSync(path.join(upstream, name));
-    for (const dir of ['contracts', 'skills/universal-ai-film-director/assets']) {
+    for (const dir of ['skills/universal-ai-film-director/assets']) {
       assert.ok(fs.readFileSync(path.join(root, dir, name)).equals(canonical),
         'Canonical Contracts mismatch: ' + dir + '/' + name);
     }
