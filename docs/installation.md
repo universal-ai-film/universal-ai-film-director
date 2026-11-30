@@ -14,7 +14,7 @@ Start a film by giving your compatible AI agent a story idea and requested runti
 
 ## Your first film — guided text-only walkthrough
 
-This beginner exercise uses the Director only. You do not need a paid generator, media account, Python, or all six specialists. The Skills CLI requires Node.js/npm and a compatible agent host; installation alone does **not** prove the host has discovered the skill.
+This beginner exercise uses the Director only. Installed skills include their required schema copies; no separate Contracts package, Java or Maven installation is needed. Contributors validating the V2.8 development checkout can run `npm ci --ignore-scripts`, `npm run verify:contracts` and `npm test` from the repository root. You do not need a paid generator, media account, Python, or all six specialists. The Skills CLI requires Node.js/npm and a compatible agent host; installation alone does **not** prove the host has discovered the skill.
 
 1. **Install** the Director with the command above. Select a compatible agent in the CLI if prompted. Open a **new session** in that host so it can discover the installed skill.
 2. **Start** with this fictional, planning-only prompt:
