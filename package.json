@@ -1,0 +1,11 @@
+{
+  "name": "universal-ai-film-director",
+  "private": true,
+  "devDependencies": {
+    "@universal-ai-film/contracts": "1.0.0"
+  },
+  "scripts": {
+    "verify:contracts": "node tests/schema/verify-upstream-contracts.js",
+    "test": "node --test tests/node/*.test.js"
+  }
+}
