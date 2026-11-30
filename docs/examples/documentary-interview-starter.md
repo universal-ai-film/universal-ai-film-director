@@ -16,7 +16,7 @@ Start with the [Project Bible template](../../skills/universal-ai-film-director/
 - Accessibility: planned captions, readable titles and an audio-described equivalent where needed
 - Production GO = `false`; provider job allowed = `false`; publication allowed = `false`
 
-The canonical machine contract is [Project Bible schema](../../contracts/project-bible.schema.json); this Markdown is **not** a schema-valid JSON project export.
+The canonical machine contract is [Project Bible schema](../../skills/universal-ai-film-director/assets/project-bible.schema.json); this Markdown is **not** a schema-valid JSON project export.
 
 ## 2. Proposed 30-second edit
 
