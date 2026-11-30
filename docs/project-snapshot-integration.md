@@ -4,7 +4,7 @@ The Skills Library is authoritative for Project Bible, approval, continuity and 
 
 ## Export
 
-Call `createProjectSnapshot(project)` from [the Node.js projection](../scripts/project-snapshot.js) after obtaining a trusted canonical Project Bible. The output follows [the v1 snapshot schema](../contracts/project-snapshot.schema.json). No account, provider or media tool is required. The function does not persist, transmit or authorize anything.
+Call `createProjectSnapshot(project)` from [the Node.js projection](../scripts/project-snapshot.js) after obtaining a trusted canonical Project Bible. The output follows [the v1 snapshot schema](../skills/universal-ai-film-director/assets/project-snapshot.schema.json). No account, provider or media tool is required. The function does not persist, transmit or authorize anything.
 
 The snapshot includes project identity/revision/phase, gate status, shot IDs and states, continuity references, memory-anchor IDs and statuses, and aggregate workflow counts. It deliberately omits full user approval ledgers, quotes, memory descriptions, provider credentials, media bytes, and budget details. **Gate evidence strings remain present** to preserve exact version provenance; treat them as potentially sensitive and do not upload them without consent.
 
