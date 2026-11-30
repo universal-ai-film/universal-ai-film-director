@@ -4,6 +4,10 @@ on:
   pull_request:
     paths:
       - 'skills/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'contracts/**'
+      - 'tests/schema/verify-upstream-contracts.js'
       - 'tests/installation/**'
       - '.github/workflows/skills-install-smoke.yml'
 permissions:
