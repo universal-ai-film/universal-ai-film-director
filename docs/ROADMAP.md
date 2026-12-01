@@ -1,5 +1,18 @@
 # Product roadmap — Universal AI Film Director
 
+## Universal production direction — 2026-12-01
+
+Organization strategy: https://github.com/universal-ai-film/.github/blob/main/profile/README.md . This section governs future scope; historical release evidence and existing acceptance gates remain intact. AI-generated, live-action and hybrid are production profiles, not separate engines. Production type, visual medium, autonomy, budget and output are independent dimensions. Allow shot-level production methods and mixed asset origins; default legacy projects without silently changing approvals. No mandatory paid provider, account or external database for personal use. Creative approval, tool permission, spending and publication remain separate. Research competitors through documented, license-aware comparisons; measure installation, recovery, scoped revisions, portability, cost and independently reviewed film quality rather than claiming superiority. No implementation, release or paid execution is authorized by this roadmap.
+
+### Next: V2.9 (baseline V2.8.0)
+Start with a read-only audit of seven skills, consumer feedback and existing continuity/repair behavior; propose scoped changes and acceptance fixtures before implementation. Preserve native npm/npx/ZIP distribution, pinned Contracts and standalone operation. Improve concise instructions, adaptive workflow selection, dependency-aware revisions and capability-aware planning. Exit: seven-skill regression, locked-shot preservation, clean install and actual compatible host evidence.
+### Subsequent releases
+- V3.0: production profiles and structured creative plans for AI, live-action and hybrid; shared Project Bible, shot-level methods, portable handoffs and approval semantics. Agent integration optional; no runtime duplication.
+- V3.1: live-action pre-production: script breakdown, cast/crew requirements, locations, equipment, schedules and call sheets; human review and consent.
+- V3.2: on-set coverage, camera/lens/lighting guidance, blocking and continuity; offline fixtures and crew review.
+- V3.3: post-production guidance, editing, sound, subtitles, VFX and QA; rights-cleared handoffs.
+- V3.4: independent live-action and AI regression acceptance; V4 hybrid research and compositing guidance after feasibility. Support animation/documentary/series templates as orthogonal profiles, not new engines. Preserve existing V4 research gate and The Last Light HOLD.
+
 **Canonical roadmap · updated 2026-11-30.** This is the single source of truth for version outcomes and acceptance gates. [Development governance](DEVELOPMENT.md) defines the single-main PR workflow. Historical V2.0 release evidence remains in [the release checklist](archive/releases/v2.0.0-checklist.md) and Git history.
 
 > **Current state:** [v2.8.0](https://github.com/universal-ai-film/universal-ai-film-director/releases/tag/v2.8.0) is the latest stable software release. Published 2026-11-30 per owner confirmation; intended candidate `78dd8e0869b2dbaf72ff890b25e93aaeb6d1210e`. PR #317 validation, CodeQL, secret scan and private pre-production passed; exact final merge CI and published tag target not independently verified. Independent creator and real-media acceptance remain deferred. Director V3 remains skills-focused; autonomous orchestration belongs to Agent. **The Last Light Production GO remains HOLD**.
