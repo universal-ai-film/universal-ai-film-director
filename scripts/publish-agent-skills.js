@@ -115,7 +115,7 @@ async function publish(api, input, identity, candidate, manifest) {
   if (asset) {
     manifest.publicationStatus = 'existing-asset-unverified';
   } else {
-    await api.checkWritePermission();
+    await api.verifyRepository();
     current = await verifyRelease(api, input, identity);
     assert.equal(current.release.immutable, false, 'Release is immutable and the official asset is absent');
     manifest.publicationStatus = 'upload-outcome-uncertain';
@@ -177,11 +177,11 @@ function github(token) {
     async json(path) {
       return (await check(await request(base + path), 'GitHub API ' + path)).json();
     },
-    async checkWritePermission() {
+    async verifyRepository() {
       const repo = await this.json('');
-      // The workflow grants contents: write. GitHub can omit push metadata for installation tokens.
-      assert(repo.full_name === repository && repo.archived === false && repo.disabled === false
-        && repo.permissions?.push !== false, 'Repository is protected or publication permission is denied');
+      // The authenticated release asset upload enforces publication permissions.
+      assert(repo.full_name === repository && repo.archived === false && repo.disabled === false,
+        'Expected the canonical Director repository to be active');
     },
     async upload(releaseId, bytes) {
       const url = 'https://uploads.github.com/repos/' + repository + '/releases/' + releaseId
@@ -307,4 +307,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { validateInputs, verifyDispatch, verifyRelease, verifyBuilds, publish, publishCandidate };
+module.exports = { github, validateInputs, verifyDispatch, verifyRelease, verifyBuilds, publish, publishCandidate };
