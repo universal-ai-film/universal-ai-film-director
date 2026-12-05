@@ -111,6 +111,30 @@ The archive contains root `LICENSE` with the full MIT terms and the seven comple
 
 EP-04B.1 expects the seven exact skill identities and attaches root `LICENSE` to each imported package. The build checks identities, linked references, file types, safe paths and nested archive signatures. The Agent limits include 64 MiB per ZIP, 128 MiB expanded, 8,192 ZIP entries, 1 MiB per file, and 4 MiB and 128 files per selected package including its license. Agent performs its own intake validation. CI validates this package on Linux and Windows. Official release-asset publication and Agent source approval are separate owner decisions.
 
+### Publish the official Agent skills ZIP
+
+The owner must first authorize the exact release and confirm its tag protects the approved commit against updates and deletion. Use the existing published stable Release in the canonical Director repository. Review the qualification evidence for the tag, source SHA and expected ZIP SHA-256 before dispatch. The first supported entry is v2.8.0. Future releases require newly reviewed Agent evidence added to [the evidence file](../scripts/agent-skills-release-evidence.json) on `main`.
+
+Configure **Settings → Environments → agent-skills-publication** with required reviewers, prevention of self-review, deployments restricted to the `main` branch, and administrator bypass disabled where supported. After configuring the protection rules, add the environment-only secret `AGENT_SKILLS_PUBLICATION_ENABLED` with value `enabled`. This marker prevents publication with an unconfigured environment. GitHub enforces reviewer approval through the environment rules. Keep the marker out of repository and organization secrets, remove it before weakening the rules, and leave publication disabled if your GitHub plan cannot enforce the required review.
+
+1. In GitHub Actions, select **Publish Agent skills**, choose **Run workflow**, and select `main`.
+2. Provide the exact approved release tag, full source SHA, and expected ZIP SHA-256 from the reviewed evidence.
+3. Check that qualification passed. A required reviewer should review the dispatch inputs and qualification report before approving the deployment.
+4. Review the final job summary and `agent-skills-publication-<attempt>` manifest artifact. Confirm download verification is `PASS` and the asset is visible on the Release at the exact URL recorded in the manifest.
+
+The workflow builds the skills-only ZIP twice from Git blobs at the approved revision and tests a checkout of that revision. The publication job consumes the immutable candidate from the same run and verifies the bytes downloaded from the Release. The manifest is retained as a workflow artifact for 30 days. It binds the Director version and source commit to the Release and exact asset URL, archive SHA-256, license SHA-256 and seven managed package digests. The managed digests come from pinned Agent EP-04B qualification evidence for identical skill and license bytes, and are reused only when the exact source SHA and rebuilt ZIP digest match the reviewed pair. Agent owns its independent source approval, immutable locator and digest pins, and install consent. ZIP publication grants no skills runtime execution authority.
+
+| Result | Owner recovery |
+| --- | --- |
+| Missing release, wrong tag target, or digest mismatch | Check the approved release and source evidence. Review any change in source or ZIP through the release process before dispatching again. |
+| Approval or permission denied, or Release immutable with no asset | Check the environment, token permissions, and repository or release policy. Keep protections in force. An immutable Release can still be checked for an already-present matching asset. |
+| Candidate unavailable | Rerun qualification or start a new dispatch with the same approved inputs. |
+| Upload interrupted, response timed out, or post-upload verification failed | Review the run and existing Release assets. Rerun with the same inputs to re-read authoritative metadata and verify the bytes before any further upload. |
+| Existing asset identical | The rerun succeeds without writing and produces a fresh verification report. |
+| Existing asset conflicts or is incomplete | Preserve the failed run and asset metadata and escalate to the release owner. If policy and the owner explicitly authorize removing an unusable asset, record the asset ID, its state, and the exceptional action before a fresh approved dispatch. For immutable releases, use a separately approved release under normal governance. |
+
+Same-tag workflow runs are serialized and GitHub rejects duplicate asset names. Restrict changes to release tags and assets through GitHub policy and maintainer access. Release metadata checks and the upload are separate GitHub API calls.
+
 ## Host-by-host first-use verification (V2.1)
 
 The following are **test targets, not certified integrations**. Skills CLI host options and native skill invocation vary by CLI version and agent version; inspect the CLI's supported agents and your host's current skill documentation rather than assuming that a successful copy means discovery.

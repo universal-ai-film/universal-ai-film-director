@@ -1,0 +1,20 @@
+{
+  "v2.8.0": {
+    "sourceSha": "78dd8e0869b2dbaf72ff890b25e93aaeb6d1210e",
+    "sha256": "4939feb004cf61800245cb68e338ed2b76a13559bf4104a38e38a2e295df642b",
+    "zipBytes": 397792,
+    "expandedBytes": 385372,
+    "entries": 68,
+    "licenseSha256": "a0100c4c45455d8b209ab008dcee278b1a44dba3c5e15cb7e2d9e1fdfa7cc0fd",
+    "managedDigestEvidence": "https://github.com/universal-ai-film/universal-ai-film-agent/blob/d2013dfd1c1a5998ea007e2dfe8f862b6bd0680c/docs/architecture/EP-04B.2-DIRECTOR-SOURCE-QUALIFICATION.md#package-and-license-evidence",
+    "managedPackageDigests": {
+      "film-cinematography": "31426833f7f29b2ee33efb17d00ae79d9612b4d421c51c0ba43b36466fb2711f",
+      "film-continuity-qa": "2e8c1f40b1ce57eec63043358eaa99e799247d3d90a5ae614d25cae0adad6404",
+      "film-sound-direction": "190c1dd20b1a407b65fd1095c763c832ad68c747fa7a97840de451c4b7d33b7f",
+      "film-storytelling": "65f261a36e0335bd3eb3ed07dbdfca77e7c47de3815db006b9e6aadf5f4805f9",
+      "film-video-production": "b80e107aed587f7de5334ef5acaccca236fa950eccd0dd4419465683b8f7e3a6",
+      "film-visual-direction": "f79a874d8a11c915cb63ffdfa2d616e20b3bdab69226af500a895cf546a0c8ea",
+      "universal-ai-film-director": "ff42c6b50bd1ed70ec3c92dd40c05c7245eb884bc7a9fc5f757209cdb1cd0331"
+    }
+  }
+}

@@ -69,10 +69,19 @@ test('rejects invalid collection contents before writing an archive', () => {
     [prefix + 'references/aux.md', Buffer.alloc(0), /unsafe skill path/],
     [prefix + 'references/extra.md', Buffer.from('504b0304', 'hex'), /Nested archive/],
     [prefix + 'references/extra.md', Buffer.alloc(1024 * 1024 + 1), /File exceeds/],
+    ['skills/unexpected/SKILL.md', Buffer.alloc(0), /unsafe skill path/],
     ['.claude-plugin/plugin.json', Buffer.alloc(0), /unsafe skill path/],
   ]) {
     assert.throws(() => validatePayload(new Map([...baseline, [name, bytes]])), error, name);
   }
+  const withoutLicense = new Map(baseline);
+  withoutLicense.delete('LICENSE');
+  assert.throws(() => validatePayload(withoutLicense), /original full MIT LICENSE/);
+  const oversized = new Map(baseline);
+  for (const suffix of ['a', 'b', 'c', 'd']) {
+    oversized.set(prefix + 'references/' + suffix + '.md', Buffer.alloc(1024 * 1024));
+  }
+  assert.throws(() => validatePayload(oversized), /Package exceeds 4 MiB/);
   baseline.delete(prefix + 'references/guide.md');
   assert.throws(() => validatePayload(baseline), /Missing required files/);
 });
