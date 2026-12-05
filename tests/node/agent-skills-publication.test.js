@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const { tmpdir } = require('node:os');
 const { join } = require('node:path');
 const test = require('node:test');
-const { publish, publishCandidate, validateInputs, verifyBuilds, verifyDispatch, verifyRelease } =
+const { github, publish, publishCandidate, validateInputs, verifyBuilds, verifyDispatch, verifyRelease } =
   require('../../scripts/publish-agent-skills.js');
 
 const repository = 'universal-ai-film/universal-ai-film-director';
@@ -43,7 +43,7 @@ function fixture() {
       if (path === '/releases/31/assets?per_page=100&page=1') return state.assets;
       assert.fail('Unexpected endpoint ' + path);
     },
-    async checkWritePermission() {},
+    async verifyRepository() {},
     async upload(id, bytes) {
       assert.equal(id, 31);
       assert.deepEqual(bytes, candidate);
@@ -152,7 +152,7 @@ test('publication uploads the verified snapshot even if its path is replaced aft
   const opens = t.mock.method(fs, 'openSync');
   const upload = api.upload;
   let readsAtVerification;
-  api.checkWritePermission = async () => {
+  api.verifyRepository = async () => {
     readsAtVerification = reads.mock.callCount();
     assert(readsAtVerification > 1, 'Expected partial reads before publication');
     fs.unlinkSync(archive);
@@ -196,17 +196,97 @@ test('conflicting or incomplete existing assets are preserved', async () => {
   assert.equal(manifest.downloadVerificationStatus, 'FAIL');
 });
 
-test('permission denial, immutable release and changed identity prevent upload', async () => {
+test('immutable release and changed identity prevent upload', async () => {
   const { api, run, state } = fixture();
-  api.checkWritePermission = async () => { throw Error('permission denied'); };
-  await assert.rejects(run(), /permission denied/);
-  api.checkWritePermission = async () => {};
   state.release.immutable = true;
   await assert.rejects(run(), /immutable/);
   state.release.immutable = false;
-  api.checkWritePermission = async () => { state.release.id++; };
+  api.verifyRepository = async () => { state.release.id++; };
   await assert.rejects(run(), /identity changed/);
   assert.equal(state.uploaded, 0);
+});
+
+function githubFixture(t, metadata, uploadStatus = 201) {
+  const { api, identity, manifest, state } = fixture();
+  const token = 'mock-actions-token';
+  const repoPath = '/repos/' + repository;
+  const fetch = t.mock.method(globalThis, 'fetch', async (url, options) => {
+    const { origin, pathname, search, searchParams } = new URL(url);
+    assert.equal(options.headers.authorization, 'Bearer ' + token);
+    if (origin === 'https://uploads.github.com') {
+      assert.equal(options.method, 'POST');
+      assert.equal(pathname, repoPath + '/releases/31/assets');
+      assert.equal(searchParams.get('name'), asset.name);
+      assert.deepEqual(options.body, candidate);
+      if (uploadStatus !== 201) {
+        return new Response('Untrusted response body containing ' + token, { status: uploadStatus });
+      }
+      await api.upload(31, options.body);
+      return Response.json(asset, { status: uploadStatus });
+    }
+    assert.equal(origin, 'https://api.github.com');
+    assert.equal(options.method, undefined);
+    assert(pathname.startsWith(repoPath));
+    const path = pathname.slice(repoPath.length);
+    if (path === '') return Response.json(metadata);
+    if (path === '/releases/assets/' + asset.id) {
+      assert.equal(options.headers.accept, 'application/octet-stream');
+      return new Response(await api.download(asset.id, asset.size));
+    }
+    return Response.json(await api.json(path + search));
+  });
+  return { manifest, state,
+    uploadAttempts: () => fetch.mock.calls.filter(call => call.arguments[1].method === 'POST').length,
+    run: () => publish(github(token), { ...input, digest }, identity, candidate, manifest) };
+}
+
+const activeRepository = { full_name: repository, archived: false, disabled: false };
+
+test('publication succeeds with false or missing repository push permissions', async t => {
+  for (const [label, metadata] of [
+    ['push is false', { permissions: { push: false } }],
+    ['permissions are absent', {}],
+  ]) {
+    await t.test(label, async t => {
+      const { manifest, run, state, uploadAttempts } = githubFixture(t, { ...activeRepository, ...metadata });
+      await run();
+      assert.equal(uploadAttempts(), 1);
+      assert.equal(state.downloaded, 1);
+      assert.equal(manifest.publicationStatus, 'published');
+      assert.equal(manifest.downloadVerificationStatus, 'PASS');
+    });
+  }
+});
+
+test('noncanonical, archived and disabled repositories prevent upload', async t => {
+  for (const [label, metadata] of [
+    ['noncanonical', { full_name: 'fork/director' }],
+    ['archived', { archived: true }],
+    ['disabled', { disabled: true }],
+  ]) {
+    await t.test(label, async t => {
+      const { run, uploadAttempts } = githubFixture(t, { ...activeRepository, ...metadata });
+      await assert.rejects(run(), /Expected the canonical Director repository to be active/);
+      assert.equal(uploadAttempts(), 0);
+    });
+  }
+});
+
+test('release upload HTTP errors fail safely without exposing credentials', async t => {
+  for (const status of [401, 403, 404, 422]) {
+    await t.test('HTTP ' + status, async t => {
+      const { manifest, run, state, uploadAttempts } = githubFixture(t, activeRepository, status);
+      const message = 'Release asset upload failed (HTTP ' + status + ')';
+      await assert.rejects(run(), { message: 'Official asset is absent after the upload attempt. '
+        + 'Rerun after checking the release. ' + message });
+      assert.equal(manifest.uploadError, message);
+      assert.equal(manifest.publicationStatus, 'upload-outcome-uncertain');
+      assert.equal(manifest.downloadVerificationStatus, 'NOT_RUN');
+      assert.equal(uploadAttempts(), 1);
+      assert.equal(state.downloaded, 0);
+      assert.deepEqual(state.assets, []);
+    });
+  }
 });
 
 test('an upload timeout is reconciled against authoritative assets without a second write', async () => {
