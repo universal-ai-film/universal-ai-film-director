@@ -1,0 +1,131 @@
+name: Publish Agent skills
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Existing approved stable release tag (for example v2.8.0)
+        required: true
+        type: string
+      source_sha:
+        description: Full approved source commit SHA
+        required: true
+        type: string
+      expected_zip_sha256:
+        description: Approved skills ZIP SHA-256
+        required: true
+        type: string
+
+permissions: {}
+concurrency:
+  group: publish-agent-skills-${{ inputs.release_tag }}
+  cancel-in-progress: false
+
+env:
+  RELEASE_TAG: ${{ inputs.release_tag }}
+  SOURCE_SHA: ${{ inputs.source_sha }}
+  EXPECTED_ZIP_SHA256: ${{ inputs.expected_zip_sha256 }}
+
+jobs:
+  qualify:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.repository == 'universal-ai-film/universal-ai-film-director'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    outputs:
+      artifact-id: ${{ steps.candidate.outputs.artifact-id }}
+      release-id: ${{ steps.preflight.outputs.release-id }}
+      tag-object-sha: ${{ steps.preflight.outputs.tag-object-sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Verify approved source and existing release
+        id: preflight
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/publish-agent-skills.js preflight
+      - name: Test canonical packaging and publication controls
+        run: node --test tests/package/agent-skills.test.js tests/node/agent-skills-publication.test.js
+      - name: Check out the exact approved revision for source regression
+        run: git worktree add --detach "$RUNNER_TEMP/approved-source" "$SOURCE_SHA"
+      - name: Validate approved source
+        working-directory: ${{ runner.temp }}/approved-source
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run verify:contracts
+          node tests/regression/check_preservation.js
+          node tests/validate_repo.js
+          node scripts/build-skill-runtimes.js --check
+          node scripts/build-skill-contracts.js --check
+          node tests/package/validate-package.js
+          npm test
+      - name: Build and verify two independent ZIPs
+        env:
+          CANDIDATE_DIR: ${{ runner.temp }}/agent-skills-candidate
+          RELEASE_ID: ${{ steps.preflight.outputs.release-id }}
+          TAG_OBJECT_SHA: ${{ steps.preflight.outputs.tag-object-sha }}
+        run: node scripts/publish-agent-skills.js qualify
+      - name: Save immutable qualified candidate and report
+        id: candidate
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: agent-skills-candidate-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/agent-skills-candidate/
+          if-no-files-found: error
+          retention-days: 30
+
+  publish:
+    needs: qualify
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.repository == 'universal-ai-film/universal-ai-film-director'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: agent-skills-publication
+    permissions:
+      contents: write
+    steps:
+      - name: Check publication environment setup
+        env:
+          RELEASE_ENVIRONMENT_AUTHORIZED: ${{ secrets.AGENT_SKILLS_PUBLICATION_ENABLED }}
+        run: test "$RELEASE_ENVIRONMENT_AUTHORIZED" = enabled
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Download candidate by ID from this run
+        id: download
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          artifact-ids: ${{ needs.qualify.outputs.artifact-id }}
+          path: ${{ runner.temp }}/agent-skills-candidate
+          merge-multiple: true
+      - name: Publish and independently verify release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_ENVIRONMENT_AUTHORIZED: ${{ secrets.AGENT_SKILLS_PUBLICATION_ENABLED }}
+          CANDIDATE_DIR: ${{ runner.temp }}/agent-skills-candidate
+          CANDIDATE_ARTIFACT_ID: ${{ needs.qualify.outputs.artifact-id }}
+          RELEASE_ID: ${{ needs.qualify.outputs.release-id }}
+          TAG_OBJECT_SHA: ${{ needs.qualify.outputs.tag-object-sha }}
+        run: node scripts/publish-agent-skills.js publish
+      - name: Report candidate download failure
+        if: failure() && steps.download.outcome == 'failure'
+        run: echo 'Candidate download failed. Publication did not start. Rerun qualification if the artifact expired.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Save publication manifest
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: agent-skills-publication-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/agent-skills-publication.json
+          if-no-files-found: ignore
+          retention-days: 30
