@@ -95,6 +95,22 @@ To recreate the submission ZIP from a committed checkout:
 git archive --format=zip --output=universal-ai-film-director.zip HEAD .claude-plugin/plugin.json skills/ LICENSE
 ```
 
+## Build the Agent skills ZIP
+
+Maintainers can build the skills-only distribution for Universal AI Film Agent EP-04B.1 from a pinned Director commit. Use Git and the repository's Node.js 22 toolchain (22.2 or newer). The output path must be new.
+
+```sh
+git rev-parse HEAD
+node scripts/build-agent-skills.js ./universal-ai-film-director-skills.zip HEAD
+node --test tests/package/agent-skills.test.js
+```
+
+Record the full commit SHA printed by the builder and use it in place of `HEAD` to reproduce the package. Two independent builds at that commit produce the same ZIP bytes. The builder reads committed Git blobs, sorts the entry paths, and uses stored ZIP entries, fixed regular-file metadata and a fixed 1980-01-01 timestamp. It prints the archive SHA-256, ZIP and expanded byte sizes, entry count and original LICENSE SHA-256.
+
+The archive contains root `LICENSE` with the full MIT terms and the seven complete skill trees under `skills/`. Their entrypoints, references, assets and bundled runtime files retain the committed bytes. The archive excludes case-study media, repository documentation and metadata, build tooling, dependencies and `.claude-plugin/`. The existing marketplace ZIP and native Skills CLI installation remain available through their existing workflows.
+
+EP-04B.1 expects the seven exact skill identities and attaches root `LICENSE` to each imported package. The build checks identities, linked references, file types, safe paths and nested archive signatures. The Agent limits include 64 MiB per ZIP, 128 MiB expanded, 8,192 ZIP entries, 1 MiB per file, and 4 MiB and 128 files per selected package including its license. Agent performs its own intake validation. CI validates this package on Linux and Windows. Official release-asset publication and Agent source approval are separate owner decisions.
+
 ## Host-by-host first-use verification (V2.1)
 
 The following are **test targets, not certified integrations**. Skills CLI host options and native skill invocation vary by CLI version and agent version; inspect the CLI's supported agents and your host's current skill documentation rather than assuming that a successful copy means discovery.

@@ -28,6 +28,8 @@ jobs:
         run: node scripts/build-skill-contracts.js --check
       - name: Validate isolated skill payload
         run: node tests/package/validate-package.js
+      - name: Validate Agent skills ZIP
+        run: node --test tests/package/agent-skills.test.js
       - name: Run complete Node.js regression suite
         run: node --test tests/node/*.test.js
       - name: Validate Draft 2020-12 schema instances (CI-only Ajv)
@@ -45,6 +47,10 @@ jobs:
           path: build/behavior-report.json
           if-no-files-found: error
           retention-days: 14
+      - name: Build and verify Agent skills ZIP
+        run: |
+          node scripts/build-agent-skills.js "$RUNNER_TEMP/director-skills.zip"
+          unzip -tq "$RUNNER_TEMP/director-skills.zip"
       - name: Build marketplace plugin ZIP
         run: |
           git archive --format=zip --output=build/universal-ai-film-director.zip HEAD .claude-plugin/plugin.json skills/ LICENSE
@@ -83,5 +89,7 @@ jobs:
         run: node scripts/build-skill-contracts.js --check
       - name: Validate isolated skill payload
         run: node tests/package/validate-package.js
+      - name: Validate Agent skills ZIP
+        run: node --test tests/package/agent-skills.test.js
       - name: Run complete Node.js regression suite
         run: node --test 'tests/node/*.test.js'
