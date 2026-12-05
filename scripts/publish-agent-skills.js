@@ -66,6 +66,25 @@ function verifyCandidate(bytes, expectedDigest, expectedSize) {
   assert.equal(hash(bytes), expectedDigest, 'ZIP SHA-256 differs from approved digest');
 }
 
+function readCandidateSnapshot(archive, expectedSize) {
+  assert(Number.isSafeInteger(expectedSize) && expectedSize > 0 && expectedSize <= maxZipBytes,
+    'Invalid approved ZIP byte size');
+  // Read at most one extra byte to detect an oversized file without consulting path metadata.
+  const buffer = Buffer.alloc(expectedSize + 1);
+  const fd = fs.openSync(archive, 'r');
+  let length = 0;
+  try {
+    while (length < buffer.length) {
+      const read = fs.readSync(fd, buffer, length, buffer.length - length, null);
+      if (read === 0) break;
+      length += read;
+    }
+  } finally {
+    fs.closeSync(fd);
+  }
+  return buffer.subarray(0, length);
+}
+
 function verifyBuilds(first, second, input, pin) {
   assert(first.equals(second), 'Independent ZIP builds differ');
   verifyCandidate(first, input.digest, pin.zipBytes);
@@ -84,8 +103,13 @@ async function matchingAsset(api, releaseId) {
   return matches[0];
 }
 
+async function publishCandidate(api, input, identity, archive, manifest) {
+  const snapshot = readCandidateSnapshot(archive, manifest.compressedBytes);
+  verifyCandidate(snapshot, input.digest, manifest.compressedBytes);
+  await publish(api, input, identity, snapshot, manifest);
+}
+
 async function publish(api, input, identity, candidate, manifest) {
-  verifyCandidate(candidate, input.digest, manifest.compressedBytes);
   let current = await verifyRelease(api, input, identity);
   let asset = await matchingAsset(api, current.release.id);
   if (asset) {
@@ -265,8 +289,7 @@ async function main(mode, env) {
     manifest.qualificationRunAttempt = qualification.publicationRunAttempt;
     manifest.qualificationArtifactId = env.CANDIDATE_ARTIFACT_ID;
     manifest.reproducibilityStatus = 'PASS';
-    assert.equal(fs.statSync(archive).size, pin.zipBytes, 'Candidate artifact has an unexpected size');
-    await publish(github(env.GH_TOKEN), input, identity, fs.readFileSync(archive), manifest);
+    await publishCandidate(github(env.GH_TOKEN), input, identity, archive, manifest);
   } catch (error) {
     manifest.error = error.message;
     throw error;
@@ -284,4 +307,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { validateInputs, verifyDispatch, verifyRelease, verifyBuilds, publish };
+module.exports = { validateInputs, verifyDispatch, verifyRelease, verifyBuilds, publish, publishCandidate };

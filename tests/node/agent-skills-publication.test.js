@@ -2,10 +2,11 @@
 
 const assert = require('node:assert/strict');
 const { createHash } = require('node:crypto');
-const { readFileSync } = require('node:fs');
+const fs = require('node:fs');
+const { tmpdir } = require('node:os');
 const { join } = require('node:path');
 const test = require('node:test');
-const { publish, validateInputs, verifyBuilds, verifyDispatch, verifyRelease } =
+const { publish, publishCandidate, validateInputs, verifyBuilds, verifyDispatch, verifyRelease } =
   require('../../scripts/publish-agent-skills.js');
 
 const repository = 'universal-ai-film/universal-ai-film-director';
@@ -119,6 +120,58 @@ test('candidates must reproduce byte-for-byte and match the approved archive dig
   assert.throws(() => verifyBuilds(candidate, candidate, { digest }, { zipBytes: 1 }), /byte size differs/);
 });
 
+test('publication rejects changed, short and oversized candidate snapshots before release access', async t => {
+  const dir = fs.mkdtempSync(join(tmpdir(), 'director-candidate-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const archive = join(dir, 'candidate.zip');
+  const { api, identity, manifest } = fixture();
+  api.json = async () => assert.fail('Invalid candidate reached the release API');
+  const reads = t.mock.method(fs, 'readSync');
+  for (const [bytes, error] of [
+    [Buffer.alloc(candidate.length), /SHA-256 differs/],
+    [candidate.subarray(1), /byte size differs/],
+    [Buffer.alloc(candidate.length * 100), /byte size differs/],
+  ]) {
+    fs.writeFileSync(archive, bytes);
+    reads.mock.resetCalls();
+    await assert.rejects(publishCandidate(api, { ...input, digest }, identity, archive, manifest), error);
+    assert.equal(reads.mock.calls.reduce((total, call) => total + call.result, 0),
+      Math.min(bytes.length, candidate.length + 1));
+  }
+});
+
+test('publication uploads the verified snapshot even if its path is replaced after verification', async t => {
+  const dir = fs.mkdtempSync(join(tmpdir(), 'director-candidate-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const archive = join(dir, 'candidate.zip');
+  fs.writeFileSync(archive, candidate);
+  const { api, identity, manifest, state } = fixture();
+  const readSync = fs.readSync;
+  const reads = t.mock.method(fs, 'readSync',
+    (fd, buffer, offset, length, position) => readSync(fd, buffer, offset, Math.min(length, 4), position));
+  const opens = t.mock.method(fs, 'openSync');
+  const upload = api.upload;
+  let readsAtVerification;
+  api.checkWritePermission = async () => {
+    readsAtVerification = reads.mock.callCount();
+    assert(readsAtVerification > 1, 'Expected partial reads before publication');
+    fs.unlinkSync(archive);
+    fs.writeFileSync(archive, Buffer.alloc(candidate.length));
+  };
+  api.upload = async (id, bytes) => {
+    assert.equal(reads.mock.callCount(), readsAtVerification);
+    assert.equal(bytes.buffer, reads.mock.calls[0].arguments[1].buffer);
+    assert.equal(bytes.byteOffset, reads.mock.calls[0].arguments[1].byteOffset);
+    await upload(id, bytes);
+  };
+  await publishCandidate(api, { ...input, digest }, identity, archive, manifest);
+  assert.equal(reads.mock.callCount(), readsAtVerification);
+  assert.deepEqual(opens.mock.calls.filter(call => call.arguments[0] === archive)
+    .map(call => call.arguments[1]), ['r', 'w']);
+  assert.equal(state.uploaded, 1);
+  assert.equal(manifest.downloadVerificationStatus, 'PASS');
+});
+
 test('a matching existing asset succeeds without writing even on an immutable release', async () => {
   const { manifest, run, state } = fixture();
   state.release.immutable = true;
@@ -209,7 +262,7 @@ test('a concurrent writer winning the same-name upload race is reconciled withou
 });
 
 test('workflow isolates write permission and serializes attempts for the same tag', () => {
-  const workflow = readFileSync(join(__dirname, '../../.github/workflows/publish-agent-skills.yml'), 'utf8');
+  const workflow = fs.readFileSync(join(__dirname, '../../.github/workflows/publish-agent-skills.yml'), 'utf8');
   assert.match(workflow, /^on:\r?\n  workflow_dispatch:/m);
   assert.doesNotMatch(workflow, /^  (?:push|pull_request(?:_target)?|schedule|workflow_call):/m);
   assert.match(workflow, /group: publish-agent-skills-.*inputs\.release_tag.*\r?\n  cancel-in-progress: false/);
