@@ -4,7 +4,7 @@
 
 ## Universal production direction — 2026-12-01
 
-Organization strategy: https://github.com/universal-ai-film/.github/blob/main/profile/README.md . This section governs future scope; historical release evidence and existing acceptance gates remain intact. AI-generated, live-action and hybrid are production profiles, not separate engines. Production type, visual medium, autonomy, budget and output are independent dimensions. Allow shot-level production methods and mixed asset origins; default legacy projects without silently changing approvals. No mandatory paid provider, account or external database for personal use. Creative approval, tool permission, spending and publication remain separate. Research competitors through documented, license-aware comparisons; measure installation, recovery, scoped revisions, portability, cost and independently reviewed film quality rather than claiming superiority. No implementation, release or paid execution is authorized by this roadmap.
+See the [ecosystem architecture](https://github.com/universal-ai-film/.github/blob/main/ARCHITECTURE.md) and [Contracts architecture](https://github.com/universal-ai-film/universal-ai-film-contracts/blob/main/docs/ARCHITECTURE.md). This section governs future scope; historical release evidence and existing acceptance gates remain intact. AI-generated, live-action and hybrid are production profiles, not separate engines. Production type, visual medium, autonomy, budget and output are independent dimensions. Allow shot-level production methods and mixed asset origins; default legacy projects without silently changing approvals. No mandatory paid provider, account or external database for personal use. Creative approval, tool permission, spending and publication remain separate. Research competitors through documented, license-aware comparisons; measure installation, recovery, scoped revisions, portability, cost and independently reviewed film quality rather than claiming superiority. No implementation, release or paid execution is authorized by this roadmap.
 
 ### Next: V2.9 (baseline V2.8.0)
 Start with a read-only audit of seven skills, consumer feedback and existing continuity/repair behavior; propose scoped changes and acceptance fixtures before implementation. Preserve native npm/npx/ZIP distribution, pinned Contracts and standalone operation. Improve concise instructions, adaptive workflow selection, dependency-aware revisions and capability-aware planning. Exit: seven-skill regression, locked-shot preservation, clean install and actual compatible host evidence.
@@ -25,9 +25,9 @@ This is the **authoritative release table** for Director. Historical releases ar
 
 | Version | Delivery sequence / window | Creator outcome and primary scope | Studio / shared dependency | Status | Required exit evidence |
 | --- | --- | --- | --- | --- | --- |
-| [V1.0.0](https://github.com/universal-ai-film/universal-ai-film-director/releases/tag/v1.0.0) | Historical | Original film-direction skill | Independent | **RELEASED** | Preserve immutable history |
+| [V1.0.0](https://github.com/universal-ai-film/universal-ai-film-director/releases/tag/V1.0.0) | Historical | Original film-direction skill | Independent | **RELEASED** | Preserve immutable history |
 | [V2.0.0](https://github.com/universal-ai-film/universal-ai-film-director/releases/tag/v2.0.0) | Historical | Director + six specialists, planning and approval contracts | Independent | **RELEASED** | Preserve media-rights and evidence limitations |
-| [V2.1.0](https://github.com/universal-ai-film/universal-ai-film-director/releases/tag/v2.1.0) | Nov 2026 | First-use installation and scoped Codex/OpenCode validation | Independent | **RELEASED** | Host claims limited to actual reviewed sessions |
+| [V2.1.0](https://github.com/universal-ai-film/universal-ai-film-director/releases/tag/V2.1.0) | Nov 2026 | First-use installation and scoped Codex/OpenCode validation | Independent | **RELEASED** | Host claims limited to actual reviewed sessions |
 | [V2.2.0](https://github.com/universal-ai-film/universal-ai-film-director/releases/tag/v2.2.0) | 2026-11-14 | End-to-end planning, Project Bible, approval-safe recovery and Persistent Director foundations | Portable project state | **RELEASED** | Focused recovery/QA evidence; independent full acceptance incomplete |
 | [V2.3.0](https://github.com/universal-ai-film/universal-ai-film-director/releases/tag/v2.3.0) | 2026-11-14 | Guided beginner onboarding and usability improvements | Independent | **RELEASED — limited** | Deterministic checks; unfamiliar-user trials deferred |
 | [V2.4.0](https://github.com/universal-ai-film/universal-ai-film-director/releases/tag/v2.4.0) | 2026-11-15 | Character & World Memory and Smart Film Repair | Shared continuity/revision concepts | **RELEASED — limited** | Deterministic checks; real-media repair quality not verified |
@@ -50,7 +50,7 @@ This is the **authoritative release table** for Director. Historical releases ar
 | Priority | Workstream | Immediate outcome | Gate |
 | --- | --- | --- | --- |
 | **1** | **V2.9 and V3 skills research** | Skill quality, portable packaging, provenance and mode-aware contracts | Explicit implementation GO after research; no paid execution |
-| **2** | **Studio S0 and E1** | Review Studio architecture and pin V2.6 read-only schema fixtures for its S2 consumer | Studio owner approval and contract negative tests before integration claim |
+| **2** | **Studio S0 and E1** | Studio owns its S0/S2 scope and pins verified Contracts artifacts; Director supplies compatible examples | Studio owner approval and contract negative tests before integration claim |
 | **3** | **Deferred acceptance and V2.x maintenance** | Independent creators, fresh cross-host runs, actual media QA and V2.7 observations as feasible | Preserve evidence boundaries; separate approval for changes or production |
 | **4** | **V3.1–V3.4** | Portable live-action planning, documentation, guidance and independent skills acceptance | Separate human/rights/safety and real-world evidence |
 | **5** | **V4 research** | Hybrid filmmaking knowledge and portable skill extensions | Evidence of creator demand and practical low-cost feasibility |
@@ -125,6 +125,27 @@ Software release GO authorized and publication owner-confirmed with remaining li
 
 **Exit:** reproducible package validation, version mismatch rejection, compatibility tests and documented consumer integration boundaries.
 
+### Implementation PR sequence
+
+All work below remains proposed. D-DOC aligns documentation. V2.8.0 is published; its existing tests, packaging and scoped host evidence do not qualify these changes. **Hard** gates the stated outcome. Preferred order can overlap where hard prerequisites permit.
+
+| Task | Hard prerequisites and preferred order | Scope and acceptance |
+| --- | --- | --- |
+| DI-01 · EP-06 | Current V2.8.0 baseline and pinned Contracts | Read-only inventory of public project/snapshot/handoff, checkpoint and recovery callers. Record compatibility, existing invariants and fixture and host gaps. |
+| DI-02 · EP-06/07 | Hard DI-01 and Contracts 1.0.0. Prefer applicable CA-03 corpus when available. | Compare generated and bundled Ajv with the same fixtures, helper closure, extracted bytes and RSS; verify seven isolated offline installs on Linux and Windows. Select only on qualified evidence. |
+| DI-03a · EP-07 | Qualified DI-02 validator | Snapshot input/output in scripts/project-snapshot.js. Test canonical rejects, legacy handling and semantic invariants; no silent normalization. |
+| DI-03b · EP-07 | Qualified DI-02; follow DI-03a as the first boundary | Remaining callable project, handoff and recovery boundaries identified by DI-01. Preserve creative authority, supported readers and generated bundle parity. |
+| DI-04a · EP-07 | DI-01 boundary map and agreed bounds/fixture scope. Can proceed alongside validator work. | Bounded descriptor reads, size/depth and file-growth negatives. Preserve v1 checksums and legacy reads. |
+| DI-04b · EP-07 | DI-04a and qualified filesystem semantics | Private no-replace staging and recovery. Verify interruption, stale staging, history preservation and supported platform behavior. |
+| DI-05 · EP-07 | Hard DI-01. Prefer DI-03/04 first. | Progressive context loading and scoped revisions. Verify stale-base rejection, locked asset preservation, token/byte evidence and independent filmmaker review on two compatible host configurations. |
+| D-SEC | Reviewed action pins and minimal permission scope. Independent of implementation slices. | Separate GitHub Actions pinning PR before release validation; verify affected jobs. |
+| DI-06 · EP-07 | DI-03–05, D-SEC | Qualify proposed V2.9 with exact-candidate tests, portable package and Windows checks, host planning/installation, creator and recovery evidence. Separate release decision. |
+| DI-07A · EP-10 | DI-06 and applicable released CA-04b artifact | Proposed V3.0 production-profile planning and portable handoff. Test AI, live-action and hybrid fixtures and seven-skill compatibility. |
+| DI-07B · EP-16 | Applicable EP-10 handoff baseline | Separate V3.1 preproduction and V3.2 on-set guidance qualification; crew review and legacy regression. |
+| DI-07C · EP-16 | Preceding applicable slices | Separate V3.3 postproduction and V3.4 independent acceptance; rights-cleared examples, human review and AI regression. |
+
+Director standalone work has no Agent CI or Studio implementation dependency. Retain the previous compatible artifact pairing, roll back generated changes with their sources, and preserve originals and supported readers. Planning/handoff acceptance and rendering evidence are separate. V4 stays research.
+
 ## V3.0–V3.4 — Portable filmmaking skills and live-action filmmaking
 
 **Revised owner-approved product boundary; milestones remain feasibility-gated, not implementation GO.** Keep the same Director plus six specialists and evolve contracts rather than create a duplicate live-action skill tree. Human crews retain responsibility for on-set safety, permits, consent and final creative decisions.
@@ -154,7 +175,7 @@ The [Studio roadmap](https://github.com/universal-ai-film/universal-ai-film-stud
 
 | Gate | Director responsibility | Studio counterpart | Evidence |
 | --- | --- | --- | --- |
-| **E1 — Read-only contracts** | Publish immutable versioned Project Bible, snapshots, handoffs and positive/negative fixtures | S2 validates and renders pinned V2.6 contracts | Unsupported versions rejected; approvals and locks preserved |
+| **E1 — Read-only contracts** | Produce compatible Project Bible, snapshot and handoff examples against pinned Contracts artifacts | S2 validates and renders the qualified pinned wires | Unsupported versions rejected; approvals and locks preserved |
 | **E2 — Portable film package** | Research identity, revisions, checkpoints, asset manifests, provenance and optional media references | S3 import/export, backup and recovery | Defined supported-field round trip, corruption/migration tests; no secret bundling |
 | **E3 — Human-approved revisions** | Scoped diff/revision proposals, lock and stale-state validation, safe rollback | S5 review/accept/reject UX | Real round trip, rejection and recovery tests; no inferred permission |
 | **E4 — Controlled production handoff** | Portable job proposal and permission metadata contracts; no autonomous execution engine | Optional Agent owns execution and enforcement; Studio owns review UX | Contract fixtures reject invalid handoffs; execution safety validated separately by Agent |
