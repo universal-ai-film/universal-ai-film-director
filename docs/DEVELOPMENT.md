@@ -53,3 +53,26 @@ Keep distinct approvals for code merges, version releases, creative decisions, a
 - **No new permanent audit workflow or script solely to generate more documentation.** Use existing CI and GitHub evidence where practical; justify any lasting tooling independently.
 
 During PR review, ask: *Can this administrative change update an existing canonical source instead of creating another document?* If yes, do that.
+
+
+## Skills, wire pins and qualification
+
+Use the [organization execution plan](https://github.com/universal-ai-film/.github/blob/main/EXECUTION-PLAN.md) for cross-product ordering. The [Director architecture](architecture.md) and [Contracts architecture](https://github.com/universal-ai-film/universal-ai-film-contracts/blob/main/docs/ARCHITECTURE.md) define their respective ownership.
+
+Shared CommonJS helpers and generators live in scripts/. Change their source, then regenerate portable outputs with the existing generators where a future implementation PR requires it. Keep independent skill discovery metadata and verify all seven installed packages. The npm lock pins Contracts 1.0.0, whose schemas are copied by build-skill-contracts.js; do not hand-edit schema copies.
+
+Current contributor checks:
+
+```sh
+npm ci --ignore-scripts
+npm run verify:contracts
+node scripts/build-skill-runtimes.js --check
+node scripts/build-skill-contracts.js --check
+npm test
+node tests/validate_repo.js
+node tests/package/validate-package.js
+```
+
+A locked install may need network or cache access. Offline qualification exercises extracted isolated packages without repo dependencies on Linux and Windows, including the supported CRLF checkout path. Package checks do not substitute for external host installation or independent creative evaluation. Record exact host/version, scope, transcripts and limitations; distinguish synthetic fixtures from independent filmmaker or inspected media evidence.
+
+DI-02 cross-validator and isolated-package comparisons are future qualification work. Use identical pinned Contracts fixtures and account for executable helper dependencies and resource costs before selecting generated or bundled Ajv. Do not treat this future comparison as an available build command.
