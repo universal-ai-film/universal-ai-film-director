@@ -2,10 +2,14 @@
   "name": "universal-ai-film-director",
   "private": true,
   "devDependencies": {
-    "@universal-ai-film/contracts": "1.0.0"
+    "@universal-ai-film/contracts": "1.0.0",
+    "ajv": "8.17.1",
+    "ajv-formats": "3.0.1",
+    "esbuild": "0.28.2"
   },
   "scripts": {
     "verify:contracts": "node tests/schema/verify-upstream-contracts.js",
-    "test": "node --test tests/node/*.test.js"
+    "test": "node --test tests/node/*.test.js",
+    "compare:validators": "node tests/schema/compare-validators.js"
   }
 }
