@@ -601,3 +601,7 @@ The **Release direction** table above is the single authoritative version/date/f
 [Player](https://github.com/universal-ai-film/.github/blob/main/EXECUTION-PLAN.md#track-g--player) is the final product to implement, after Studio and acceptance of the preceding product milestones. This planning entry adds no dependency to current releases.
 
 Plan optional story choices, scene consequences and alternate endings. Check continuity along each path and identify a default cut. Studio owns authoring and export, while Player presents the approved paths.
+
+### Player research after P3
+
+For a “what if” request, identify fixed story facts, permissible changes and what each character knows at that point. Trace one changed decision through a later scene and a sequel. Use a contradictory request to show when to ask for clarification or offer an authored alternative. The creator decides which variants can become part of the published story.
