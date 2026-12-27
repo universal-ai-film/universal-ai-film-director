@@ -137,6 +137,10 @@ Each skill has a `SKILL.md` entrypoint and task-specific references. The [archit
 
 **Repair without breaking approved work:** “The narration disappears at second 18, but the picture is good. Don't change the video.” Sound Direction and Continuity & QA should propose a scoped **audio-only repair**, preserving locked picture. They must not claim a successful fix without inspecting the repaired output.
 
+## Interactive films
+
+Director can eventually help creators plan alternate endings. [Player](https://github.com/universal-ai-film/.github/blob/main/EXECUTION-PLAN.md#track-g--player) is the final planned product after Studio. Viewers will be able to review local films, switch cuts, navigate chapters and choose how the story unfolds.
+
 ## 🤖 Agent compatibility
 
 The skills use portable Markdown instructions; **no Python, Java, Maven or generator API key is required to install them**. The Skills CLI uses Node.js/npm; installed skill payloads do not require a separate Contracts package.
