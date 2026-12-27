@@ -596,3 +596,8 @@ The **Release direction** table above is the single authoritative version/date/f
 
 **Status: PROPOSED / NOT_MERGED.** Installed QA can hash supplied real original and candidate bytes, verify expected SHA-256 values and detect unchanged content for an exact scoped repair handoff. This is **byte-level integrity only**: no filesystem-origin authentication, visual/audio interpretation, edit-boundary inspection, full-film validation, repair execution or automatic acceptance. Human media inspection and separate user acceptance remain required; The Last Light Production GO remains HOLD.
 
+## Player handoff — deferred
+
+[Player](https://github.com/universal-ai-film/.github/blob/main/EXECUTION-PLAN.md#track-g--player) is the final product to implement, after Studio and acceptance of the preceding product milestones. This planning entry adds no dependency to current releases.
+
+Plan optional story choices, scene consequences and alternate endings. Check continuity along each path and identify a default cut. Studio owns authoring and export, while Player presents the approved paths.
