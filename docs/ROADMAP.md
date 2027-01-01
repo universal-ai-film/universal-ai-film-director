@@ -605,3 +605,10 @@ Plan optional story choices, scene consequences and alternate endings. Check con
 ### Player research after P3
 
 For a “what if” request, identify fixed story facts, permissible changes and what each character knows at that point. Trace one changed decision through a later scene and a sequel. Use a contradictory request to show when to ask for clarification or offer an authored alternative. The creator decides which variants can become part of the published story.
+
+
+## Creative intelligence ecosystem coordination (2027-01-01)
+
+DIR-10: January 18–March 14, Director 2.9 compatible cinematic planning and scoped revision evidence for AGT-67. Preserve existing Director 3.0 scope; no acceleration of unrelated features.
+
+See [AGT-65](https://universal-ai-film.atlassian.net/browse/AGT-65) and [ecosystem roadmap amendment](https://universal-ai-film.atlassian.net/wiki/spaces/UAF/pages/524289). Preserve existing epics and release gates.
